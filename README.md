@@ -18,24 +18,24 @@
 
 <table>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/create.gif"><img src="docs/howto/create.gif" width="100%" alt="新建仓库并选中 Private"><br>创建副本</a></td>
-    <td align="center" width="285"><a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" width="100%" alt="在第一章写入段落并核对 PDF"><br>写第一段</a></td>
-    <td align="center" width="285"><a href="docs/howto/download.gif"><img src="docs/howto/download.gif" width="100%" alt="在 Actions 中下载并解压 pdf-Linux"><br>下载 PDF</a></td>
+    <td align="center" width="285"><a href="docs/howto/create.gif"><img src="docs/howto/create.gif" width="100%" alt="新建仓库并选中 Private"></a><br><a href="docs/howto/create.gif">创建副本</a></td>
+    <td align="center" width="285"><a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" width="100%" alt="在第一章写入段落并核对 PDF"></a><br><a href="docs/howto/intro.gif">写第一段</a></td>
+    <td align="center" width="285"><a href="docs/howto/download.gif"><img src="docs/howto/download.gif" width="100%" alt="在 Actions 中下载并解压 pdf-Linux"></a><br><a href="docs/howto/download.gif">下载 PDF</a></td>
   </tr>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" width="100%" alt="修改中文题目并核对封面"><br>修改封面</a></td>
-    <td align="center" width="285"><a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" width="100%" alt="切换学位选项并核对专硕封面"><br>切换专硕</a></td>
-    <td align="center" width="285"><a href="docs/howto/add.gif"><img src="docs/howto/add.gif" width="100%" alt="创建第五章并更新目录"><br>新增章节</a></td>
+    <td align="center" width="285"><a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" width="100%" alt="修改中文题目并核对封面"></a><br><a href="docs/howto/setup.gif">修改封面</a></td>
+    <td align="center" width="285"><a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" width="100%" alt="切换学位选项并核对专硕封面"></a><br><a href="docs/howto/degree.gif">切换专硕</a></td>
+    <td align="center" width="285"><a href="docs/howto/add.gif"><img src="docs/howto/add.gif" width="100%" alt="创建第五章并更新目录"></a><br><a href="docs/howto/add.gif">新增章节</a></td>
   </tr>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/image.gif"><img src="docs/howto/image.gif" width="100%" alt="在第二章换图并更新图题"><br>插入图片</a></td>
-    <td align="center" width="285"><a href="docs/howto/table.gif"><img src="docs/howto/table.gif" width="100%" alt="填写三线表并核对列对齐"><br>写三线表</a></td>
-    <td align="center" width="285"><a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" width="100%" alt="用同一标签关联公式和正文"><br>引用公式</a></td>
+    <td align="center" width="285"><a href="docs/howto/image.gif"><img src="docs/howto/image.gif" width="100%" alt="在第二章换图并更新图题"></a><br><a href="docs/howto/image.gif">插入图片</a></td>
+    <td align="center" width="285"><a href="docs/howto/table.gif"><img src="docs/howto/table.gif" width="100%" alt="填写三线表并核对列对齐"></a><br><a href="docs/howto/table.gif">写三线表</a></td>
+    <td align="center" width="285"><a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" width="100%" alt="用同一标签关联公式和正文"></a><br><a href="docs/howto/equation.gif">引用公式</a></td>
   </tr>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" width="100%" alt="从文献库复制引用键并核对编号"><br>引用文献</a></td>
-    <td align="center" width="285"><a href="docs/howto/review.gif"><img src="docs/howto/review.gif" width="100%" alt="对照正式稿和匿名稿复查身份信息"><br>匿名检查</a></td>
-    <td align="center" width="285"><a href="docs/howto/word.gif"><img src="docs/howto/word.gif" width="100%" alt="下载并打开 Word 批注稿"><br>导出 Word</a></td>
+    <td align="center" width="285"><a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" width="100%" alt="从文献库复制引用键并核对编号"></a><br><a href="docs/howto/cite.gif">引用文献</a></td>
+    <td align="center" width="285"><a href="docs/howto/review.gif"><img src="docs/howto/review.gif" width="100%" alt="对照正式稿和匿名稿复查身份信息"></a><br><a href="docs/howto/review.gif">匿名检查</a></td>
+    <td align="center" width="285"><a href="docs/howto/word.gif"><img src="docs/howto/word.gif" width="100%" alt="下载并打开 Word 批注稿"></a><br><a href="docs/howto/word.gif">导出 Word</a></td>
   </tr>
 </table>
 
