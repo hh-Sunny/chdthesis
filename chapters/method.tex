@@ -1,0 +1,48 @@
+% !TeX root = ../main.tex
+\chapter{预测方法与结果}\label{chap:method}
+\section{观测序列}
+图~\ref{fig:counts} 给出六个连续时段的模拟观测值。虚线右侧为评价区间。
+\begin{figure}[htbp]
+  \centering
+  % 可以把 tikzpicture 环境换成 \includegraphics[width=.75\linewidth]{figures/文件名}
+  \begin{tikzpicture}[x=17mm,y=.65mm]
+    \foreach \y in {0,10,20,30,40}{
+      \draw[black!18] (.6,\y) -- (6.4,\y);
+      \node[left] at (.6,\y) {\the\numexpr110+\y\relax};
+    }
+    \draw[->] (.6,0)--(6.65,0) node[right]{时段};
+    \draw[->] (.6,0)--(.6,52) node[right]{车辆数（辆）};
+    \draw[dashed] (3.5,0)--(3.5,46);
+    \draw[thick] (1,10)--(2,22)--(3,16)--(4,34)--(5,28)--(6,40);
+    \foreach \x/\y in {1/10,2/22,3/16,4/34,5/28,6/40}{
+      \fill (\x,\y) circle (1.6pt);
+      \node[below] at (\x,0) {\x};
+    }
+  \end{tikzpicture}
+  \caption{各五分钟时段的模拟断面车辆数}\label{fig:counts}
+\end{figure}
+
+\section{误差计算}
+设第 $t$ 个时段的观测值为 $q_t$，预测值为 $\hat q_t$。基准方法取
+$\hat q_t=q_{t-1}$，移动平均法取最近三个时段的算术平均值。
+按式~\eqref{eq:mae} 计算评价区间上的平均绝对误差。
+\begin{equation}\label{eq:mae}
+  \mathrm{MAE}=\frac{1}{3}\sum_{t=4}^{6}\lvert q_t-\hat q_t\rvert .
+\end{equation}
+
+\section{结果比较}
+表~\ref{tab:errors} 显示，第五时段的流量回落使移动平均预测更接近观测值，
+第六时段流量再次上升，两种方法的表现随之反转。
+\begin{table}[htbp]
+  \centering
+  \caption{逐时段预测值及绝对误差（辆）}\label{tab:errors}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrrrr@{}}
+    \toprule
+    时段 & 观测值 & 基准预测 & 移动平均预测 & 基准误差 & 移动平均误差 \\
+    \midrule
+    4 & 144 & 126 & 126 & 18 & 18 \\
+    5 & 138 & 144 & 134 &  6 &  4 \\
+    6 & 150 & 138 & 136 & 12 & 14 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

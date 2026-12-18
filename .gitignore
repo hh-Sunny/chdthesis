@@ -1,0 +1,32 @@
+# Development tools, downloaded references and personal documents
+/.local/
+/private/
+/build/
+/output/
+/tmp/
+.DS_Store
+.vscode/
+.idea/
+.env*
+# Only the two original school graphics are part of the template.
+*.pdf
+!figures/chd-blacklogo.pdf
+!figures/chd-name.pdf
+*.synctex*
+*.xdv
+*.dvi
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
+*.gbt
+*.bak
+*.zip

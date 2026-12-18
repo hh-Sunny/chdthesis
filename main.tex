@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% 学硕用 academic，专硕用 professional。匿名稿可加 review，如 [professional,review]。
+\documentclass[academic]{chdmaster}
+\usepackage{tikz} % 仅示例折线图需要
+\input{chdsetup}
+\begin{document}
+\maketitle
+\ifreview\else
+  \statementpage
+  \ifcommittee\committeepage\fi
+\fi
+
+\frontmatter
+\input{chapters/abstract}
+\tableofcontents
+% \listoffigures
+% \listoftables
+
+\mainmatter
+\input{chapters/intro}
+\input{chapters/method}
+\input{chapters/conclusion}
+
+\bibliography{bib/chd}
+\appendix
+\input{chapters/appendix}
+\backmatter
+\input{chapters/publications}
+\ifreview\else
+  \input{chapters/acknowledgements}
+\fi
+\end{document}

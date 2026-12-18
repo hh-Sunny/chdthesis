@@ -1,0 +1,37 @@
+% !TeX root = main.tex
+% 公开示例。实际使用时可将本文件中要修改的定义复制到 private/info.tex，
+% 将 \newcommand 改为 \renewcommand，避免在公开仓库写入个人信息。
+\newcommand{\TitleCN}{城市道路短时交通流量预测方法研究}
+\newcommand{\TitleEN}{Short-Term Traffic Flow Forecasting on Urban Roads}
+\newcommand{\AuthorCN}{作者姓名}
+\newcommand{\AuthorEN}{Student Name}
+\newcommand{\SupervisorCN}{导师姓名\quad 教授}
+\newcommand{\SupervisorEN}{Prof. Supervisor Name}
+\newcommand{\ClassNumber}{U491}
+\newcommand{\StudentID}{0000000000} % 只填学号，校码由模板补齐
+\newcommand{\SubmitDate}{2026年4月15日}
+\newcommand{\DefenseDate}{2026年6月5日}
+\newcommand{\CoverNote}{} % 公开论文留空。需标注时，以审批结果为准。
+\ifprofessional
+  \newcommand{\DegreeName}{交通运输硕士}
+  \newcommand{\MajorName}{道路交通运输}
+\else
+  \newcommand{\DegreeName}{工学硕士}
+  \newcommand{\MajorName}{交通运输工程}
+\fi
+
+% 按学院要求选择是否插入答辩委员会名单。匿名稿始终跳过该页。
+\committeetrue
+% \committeefalse
+% 需要使用学院提供的签字页或名单时，取消对应注释并提供单页 A4 PDF。
+% \renewcommand{\StatementFile}{private/statement.pdf}
+% \renewcommand{\CommitteeFile}{private/committee.pdf}
+\InputIfFileExists{private/info.tex}{}{}
+
+% 优先使用新版 gbt7714 提供的国标顺序编码样式。旧版本保留兼容入口。
+\ifcsname bibstyle@gbt7714-2025-numeric\endcsname
+  \bibliographystyle{gbt7714-2025-numeric}
+\else
+  \typeout{CHD: legacy gbt7714 bibliography style. Check the required edition.}
+  \bibliographystyle{gbt7714-numerical}
+\fi
