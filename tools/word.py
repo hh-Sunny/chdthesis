@@ -46,7 +46,7 @@ def tikz_image(match):
 """ + match[0] + "\n" + r"\end{document}"
     stem.with_suffix(".tex").write_text(wrapper, encoding="utf-8")
     subprocess.run(["xelatex", "-no-shell-escape", "-halt-on-error", "-interaction=batchmode",
-                    f"-output-directory={OUT}", str(stem.with_suffix(".tex"))], check=True)
+                    f"-output-directory={OUT.as_posix()}", stem.with_suffix(".tex").as_posix()], check=True)
     with pymupdf.open(stem.with_suffix(".pdf")) as doc:
         page = doc[0]
         box = pymupdf.Rect()
