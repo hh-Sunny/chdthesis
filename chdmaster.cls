@@ -3,7 +3,7 @@
 % Modified 2026 by hh-Sunny. Master's layout, review mode and front pages.
 % Distributed under LPPL 1.3c or later. See LICENSE and README.md.
 \NeedsTeXFormat{LaTeX2e}[2021/06/01]
-\ProvidesClass{chdmaster}[2026/12/18 v1.0 Unofficial CHD master's thesis]
+\ProvidesClass{chdmaster}[2026/12/18 v1.1 Unofficial CHD master's thesis]
 \RequirePackage{iftex}
 \RequireXeTeX
 \newif\ifprofessional
@@ -43,6 +43,12 @@
 \fi
 \newcommand{\chdsize}[2]{\linespread{1}\fontsize{#1bp}{#2bp}\selectfont}
 \newcommand{\chdsmall}{\chdsize{10.5}{16}}
+% 页下注释按章编号，超过 10 条时回退为普通数字。
+\newfontfamily\chdnotefont{FandolSong-Regular.otf}
+\renewcommand{\thefootnote}{%
+  \ifnum\value{footnote}>10 \arabic{footnote}\else
+    {\chdnotefont\symbol{\numexpr"245F+\value{footnote}\relax}}\fi}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width .25\columnwidth\kern2.6pt}
 \AtBeginDocument{%
   \chdsize{12}{23.4}\setlength{\parskip}{0pt}\raggedbottom
   \hypersetup{pdftitle={\TitleCN},pdfauthor={},pdfsubject={长安大学硕士学位论文}}%

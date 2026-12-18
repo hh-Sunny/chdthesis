@@ -1,0 +1,57 @@
+name: Build thesis
+on:
+  push:
+    branches: [main, master]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: thesis-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event.repository.private || github.repository == 'hh-Sunny/chdthesis'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.repository == 'hh-Sunny/chdthesis' && '["ubuntu-24.04","windows-2025"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: r-lib/actions/setup-tinytex@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
+      - name: Install TeX packages
+        run: |
+          tlmgr update --self
+          tlmgr install latexmk ctex xecjk zhnumber fandol tex-gyre lm amsmath geometry fancyhdr caption booktabs pdfpages gbt7714 natbib hyperref pgf
+      - name: Prepare tools
+        run: |
+          python -m pip install -r requirements.txt
+          python thesis.py doctor
+      - name: Build and check PDFs
+        run: python thesis.py ${{ github.repository == 'hh-Sunny/chdthesis' && 'check' || 'daily' }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pdf-${{ runner.os }}
+          path: build/*/main.pdf
+          if-no-files-found: error
+          retention-days: 7
+      - name: Export Word reading copy
+        run: python thesis.py word
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: word-${{ runner.os }}
+          path: build/word/draft.docx
+          if-no-files-found: error
+          retention-days: 7

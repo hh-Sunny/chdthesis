@@ -30,3 +30,12 @@
 *.gbt
 *.bak
 *.zip
+
+# Local notes, editable drafts and Python environments
+*.docx
+*.doc
+*.odt
+*.xlsx
+*.pyc
+__pycache__/
+.venv/
