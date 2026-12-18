@@ -29,17 +29,34 @@ python thesis.py thesis
 
 ## 插入图片
 
-先把图片放到 `figures/result.png`，再把下面代码放到章节文件。`\label` 紧跟 `\caption`，引用不会因插入新图而错位。
+### 第一次练习，替换现有折线图
+
+1. 打开 [figures/result.png](../figures/result.png) 看看示例图。它是六个模拟观测值的静态图片，修改 CSV 后不会自动更新。
+2. 在 [chapters/method.tex](../chapters/method.tex) 找到第一处 `\begin{figure}`。把其中的 `\input{examples/flow}` 一行**替换**为下面这一行。保留原有的图题、标签和正文引用。
 
 ```tex
-图~\ref{fig:result} 给出了各时段的预测值。
+  \includegraphics[width=.8\linewidth]{figures/result.png}
+```
+
+3. 重新编译，检查第二章的图、图题和正文图号。原来的绘图代码和 PNG 展示的是同一组数据，所以图形相似。把 `.8` 临时改成 `.6` 就能看到宽度变化。
+
+### 换成自己的图，或再加一张
+
+把自己的 PNG 放进根目录的 [figures](../figures) 文件夹。用新文件名，例如 `experiment.png`。替换现有图时只需更新路径、图题和正文描述。新增图时，将下面整段放在介绍它的章节里，把示例路径换成实际文件名。
+
+```tex
+图~\ref{fig:result} 给出了六个时段的模拟观测值。
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=.8\linewidth]{figures/result.png}
-  \caption{各时段交通流量预测值与观测值}
+  \caption{六个时段的模拟观测值}
   \label{fig:result}
 \end{figure}
 ```
+
+- `.8\linewidth` 表示当前行宽的 80%。`\label` 放在 `\caption` 后面。每张图都用不同的标签，正文 `\ref` 中的名字和它对应。
+- 从 `main.tex` 所在目录写路径。Windows 也用 `/`，例如 `figures/experiment.png`。Linux 区分大小写，`.PNG` 与 `.png` 要写准确。
+- 如果本地能看到图、云端却报找不到文件，先在自己仓库的 `figures/` 确认图片也已提交。模板的 [.gitignore](../.gitignore) 默认忽略新增的 PDF。使用矢量图时，可以在自己的副本里单独放行一张获准上传的图，例如在忽略规则末尾加 `!figures/experiment.pdf`。兼顾 Word 批注稿时优先选 PNG。
 
 ## 三线表
 
