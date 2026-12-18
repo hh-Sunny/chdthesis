@@ -17,8 +17,12 @@
 % \listoftables
 
 \mainmatter
+% 正文从这里开始。每行引入一章，正文写在对应的 .tex 文件中。
 \input{chapters/intro}
 \input{chapters/method}
+\input{chapters/results}
+\input{chapters/discussion}
+% 要另起一章，先新建章节文件，再在这里引入，示例见 docs/start.md。
 \input{chapters/conclusion}
 
 \bibliography{bib/chd}

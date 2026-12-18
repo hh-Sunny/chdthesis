@@ -1,0 +1,40 @@
+% !TeX root = ../main.tex
+\chapter{评价权重的影响}\label{chap:discussion}
+\section{改变一个时段的权重}
+第~\ref{chap:results} 章的比较给每个时段相同的权重。假如评价者更关心
+最后一次流量回升，两种方法仍会得到相同的评价吗？为分离评价规则的影响，
+以下保留表~\ref{tab:errors} 中的全部预测值，只调整第六时段的权重。
+
+令第四、第五时段的权重均为 $1$，第六时段的权重为 $w>0$。将三个时段
+的绝对误差加权求和，再除以权重之和，得到式~\eqref{eq:weighted}。
+\begin{equation}\label{eq:weighted}
+  E(w)=\frac{e_4+e_5+w e_6}{2+w}.
+\end{equation}
+当 $w=1$ 时，式~\eqref{eq:weighted} 与式~\eqref{eq:mae} 相同。取
+$w=2$ 时，最后一次预测占总权重的一半。表~\ref{tab:weights}
+同时给出降低、保持和提高该时段权重时的结果。
+
+\begin{table}[htbp]
+  \centering
+  \caption{不同权重下的加权平均绝对误差（辆）}\label{tab:weights}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrr@{}}
+    \toprule
+    第六时段权重 & 基准方法 & 移动平均法 & 误差差值 \\
+    \midrule
+    0.5 & 12.0 & 11.6 & $-0.4$ \\
+    1.0 & 12.0 & 12.0 & $0.0$ \\
+    2.0 & 12.0 & 12.5 & $+0.5$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{排序变化的条件}
+将两列绝对误差分别代入式~\eqref{eq:weighted}，再以移动平均法的结果
+减去基准方法的结果，得到差值
+\begin{equation}\label{eq:gap}
+  \Delta(w)=\frac{(18-18)+(4-6)+w(14-12)}{2+w}
+           =\frac{2(w-1)}{2+w}.
+\end{equation}
+由于分母恒为正，差值的符号只取决于 $w-1$。当 $0<w<1$ 时，移动平均法
+的加权误差更小。当 $w>1$ 时，基准方法的加权误差更小。这里的权重是为
+检验排序变化而设定的情景，实际采用何种权重还需独立的业务依据。

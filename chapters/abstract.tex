@@ -5,11 +5,15 @@
 短时交通流量预测常用平均误差衡量模型性能。两种方法得到相同的平均误差时，
 它们在不同时间段的表现也相同吗？本文用一组模拟的城市道路断面车辆计数，
 比较上一时段观测值和三个时段移动平均值对下一时段流量的预测效果。
+在此基础上，固定预测结果，考察改变最后一个时段的评价权重对方法排序的影响。
 
 每个时段长五分钟。两种方法均仅使用预测时刻之前的观测数据，
 并在相同的三个时段上计算绝对误差。结果表明，两种方法的平均绝对误差
 均为每五分钟十二辆车，但在后两个时段的误差分别相差两辆车，且优劣次序发生反转。
-该示例说明，在报告总体误差时，同时列出逐时段误差有助于识别平均值掩盖的差异。
+保持前两个评价时段的权重为一，将末时段权重由一调至二时，基准方法和移动
+平均法的加权平均绝对误差分别为 $12$ 辆和 $12.5$ 辆。将末时段权重降至
+$0.5$ 时，两者分别为 $12$ 辆和 $11.6$ 辆。比较预测效果时，需要同时说明
+误差在哪些时段出现，以及各时段如何计入总分。
 样本仅用于演示计算过程，不能据此推断真实道路上的预测性能。
 
 \par\medskip\noindent{\heiti 关键词：}城市交通，短时流量预测，移动平均，平均绝对误差
@@ -25,8 +29,11 @@ Each interval lasts five minutes. Both methods use only past observations
 and are evaluated on the same three intervals. Each method has a mean
 absolute error of twelve vehicles per five minutes. In the last two intervals,
 the absolute errors differ by two vehicles, and the better method changes
-from one interval to the next. Reporting individual errors alongside the mean
-reveals this difference. The example illustrates the calculation and does
+from one interval to the next. Doubling the weight of the last interval gives
+weighted mean absolute errors of 12 and 12.5 vehicles for the baseline and
+the moving average, respectively. Halving that weight gives 12 and 11.6.
+The ranking therefore depends on how individual errors are weighted.
+The example illustrates the calculation and does
 not establish how either method would perform on a real road.
 
 \par\medskip\noindent\textbf{Key words:} urban traffic, short-term traffic forecasting,

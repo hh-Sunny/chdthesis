@@ -149,7 +149,8 @@ def style_copy(source):
         fmt.space_before, fmt.space_after = Pt(0), Pt(4)
         if name.startswith("Heading") or name == "Title":
             fmt.keep_with_next = True
-            if name == "Heading 1" and (p.text.startswith("第") or p.text == "结论"):
+            if name == "Heading 1" and (p.text.startswith(("第", "附录")) or
+                                        p.text in ("Abstract", "结论", "参考文献")):
                 fmt.page_break_before = True
             fmt.space_before = Pt(8)
             p.alignment = Align.CENTER if name in ("Title", "Heading 1") else Align.LEFT

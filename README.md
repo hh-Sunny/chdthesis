@@ -2,7 +2,7 @@
 
 默认学硕，可切换专硕。Windows、Linux 和 macOS 都可以写。只用 Git 同步时，GitHub Actions 会自动生成正式 PDF、匿名 PDF 和 Word 批注稿。
 
-**[用模板创建私有仓库](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[分步图解和可复制代码](docs/start.md)　·　[封面预览](docs/cover.png)　·　[正文预览](docs/method.png)
+**[用模板创建私有仓库](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[分步图解和可复制代码](docs/start.md)　·　[封面预览](docs/cover.png)　·　[目录预览](docs/contents.png)　·　[第二章](docs/method.png)　·　[第三章](docs/results.png)
 
 ## 正文在哪写，图片放哪里？
 
@@ -20,8 +20,10 @@
 | --- | --- | --- |
 | 论文题目、作者、专业、导师、日期 | [chdsetup.tex](chdsetup.tex) | 改对应字段的内容，学号不用加 `10710-` 前缀 |
 | 中英文摘要、关键词 | [chapters/abstract.tex](chapters/abstract.tex) | 中英文各有一段，定稿前核对数字和术语 |
-| 绪论、研究背景 | [chapters/intro.tex](chapters/intro.tex) | 在小节标题下写正文，新增小节用 `\section{标题}` |
-| 研究方法、结果、公式和表格 | [chapters/method.tex](chapters/method.tex) | 找到对应小节，替换示例文字和图表 |
+| 第一章　绪论 | [chapters/intro.tex](chapters/intro.tex) | 在小节标题下写正文，新增小节用 `\section{标题}` |
+| 第二章　数据与预测方法 | [chapters/method.tex](chapters/method.tex) | 介绍数据，插入折线图和预测公式 |
+| 第三章　预测结果与误差分析 | [chapters/results.tex](chapters/results.tex) | 给出三线表，按节比较不同结果 |
+| 第四章　评价权重的影响 | [chapters/discussion.tex](chapters/discussion.tex) | 引用前章的结果，改变权重并讨论影响 |
 | 插入自己的图片 | [figures/](figures) 和对应章节 | 把 PNG 放进文件夹，在章节里用 `\includegraphics` 引用它 |
 | 结论与局限 | [chapters/conclusion.tex](chapters/conclusion.tex) | 保留不编号的“结论”标题 |
 | 参考文献 | [bib/chd.bib](bib/chd.bib) | 添加 BibTeX 条目，正文用 `\cite{文献键}` 引用 |

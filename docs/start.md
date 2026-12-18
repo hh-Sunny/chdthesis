@@ -4,7 +4,7 @@
 
 先在自己的副本里练习。允许把材料存到 GitHub 时，点 [Use this template](https://github.com/hh-Sunny/chdthesis/generate)，选 **Private**。如果要在本机离线写作，先[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip) 并解压。**看到 `main.tex` 的那一层就是项目根目录。**
 
-图中的左栏是简化的文件列表，右栏是文件内容。点击下面的文件链接可以看示例。实际编辑时，请确认打开的是自己的副本。
+先看[编译后的目录](contents.png)。四章正文依次放在 [intro.tex](../chapters/intro.tex)、[method.tex](../chapters/method.tex)、[results.tex](../chapters/results.tex)、[discussion.tex](../chapters/discussion.tex) 里。图中的左栏是简化的文件列表，右栏是文件内容。点击下面的文件链接可以看示例。实际编辑时，请确认打开的是自己的副本。
 
 ## 1　打开绪论，写两段话
 
@@ -21,7 +21,7 @@
 
 在下一段原文前也空一行。`\chapter{绪论}` 决定章名，`\section{研究背景}` 决定小节名，`\subsection{比较范围}` 再往下分一级。保留命令和花括号，修改括号里的文字即可。编号、首行缩进和目录由模板处理。
 
-- 写方法和结果时，打开 [chapters/method.tex](../chapters/method.tex)。写结论时，打开 [chapters/conclusion.tex](../chapters/conclusion.tex)。
+- 第二章的方法写在 [method.tex](../chapters/method.tex)，第三章的结果写在 [results.tex](../chapters/results.tex)，第四章的讨论写在 [discussion.tex](../chapters/discussion.tex)。[结论](../chapters/conclusion.tex) 单列，标题不编号。
 - 一行以 `%` 开头时，这一行只是注释。正文里的百分号写成 `\%`，例如 `80\%`。
 
 ## 2　把图片放进 figures
@@ -46,29 +46,29 @@
 
 换成自己的图时，把路径改为 `figures/experiment.png`，同时改 `\caption{...}` 里的图题和图前的说明。`\ref{fig:counts}` 与 `\label{fig:counts}` 要成对出现。要再插入一张图，请看[完整插图代码及三线表示例](figures.md)。
 
-## 4　需要另起一章时，做两处改动
+## 4　加一个第五章
 
-**先建文件。** 在 `chapters/` 里新建 `results.tex`。如果用 GitHub 网页，在仓库根目录点 **Add file → Create new file**，文件名输入 `chapters/results.tex`。文件内容可以复制下面的练习代码。
+**先建文件。** 原有四章都保留。在 `chapters/` 里新建 `validation.tex`。如果用 GitHub 网页，在仓库根目录点 **Add file → Create new file**，文件名输入 `chapters/validation.tex`。
 
-![在 chapters 中新建 results.tex，第一行用 chapter 定义章标题](steps/04-chapter.png)
-
-```tex
-\chapter{实验结果}\label{chap:results}
-\section{评价指标}
-\subsection{误差的计算}
-本节采用前文定义的指标，见式~\eqref{eq:mae}。
-已有研究讨论了不同误差指标的适用条件\cite{hyndman2006}。
-```
-
-**再安排顺序。** 在 [main.tex](../main.tex) 找到 `\input{chapters/method}`，在它与 `\input{chapters/conclusion}` 之间插入下面这一行。
+![在 chapters 中新建 validation.tex，第一行用 chapter 定义章标题](steps/04-chapter.png)
 
 ```tex
-\input{chapters/results}
+\chapter{结果复核}\label{chap:validation}
+\section{核对数据}
+\subsection{平均误差}
+按式~\eqref{eq:mae} 复算表~\ref{tab:errors} 中的两列绝对误差。
+两种方法的平均绝对误差均为十二辆。
 ```
 
-![main.tex 只新增高亮行，results 位于 method 和 conclusion 之间](steps/04-main.png)
+**再安排顺序。** 在 [main.tex](../main.tex) 找到 `\input{chapters/discussion}`，在它与 `\input{chapters/conclusion}` 之间插入下面这一行。
 
-重新编译后，目录里会出现“第三章　实验结果”。练习里引用了原第二章的公式和 [bib/chd.bib](../bib/chd.bib) 里的文献，正式写时请替换成自己的内容。只想在现有章里加一节，直接写 `\section{小节名称}` 即可，省去以上两步。
+```tex
+\input{chapters/validation}
+```
+
+![在 main.tex 中把 validation 放在 discussion 之后和 conclusion 之前](steps/04-main.png)
+
+重新编译后，目录里会出现“第五章　结果复核”“5.1　核对数据”和“5.1.1　平均误差”。公式引用应显示为式 (2.2)，表格引用应显示为表 3.1。只想在现有章里加一节，直接写 `\section{小节名称}` 即可，无需新建文件。
 
 ## 5　看这一次生成的 PDF
 
@@ -76,7 +76,7 @@
 
 ![在构建页面下载 pdf-Linux 并解压，打开 thesis/main.pdf，检查图 2.1 的图片及图题](steps/05-pdf.png)
 
-解压后打开 **`thesis/main.pdf`**。先看第一章有没有新增的两段，再看第二章的图和图题。如果做了第 4 步，再看目录里是否有第三章。预览图不会随着自己的提交更新。
+解压后打开 **`thesis/main.pdf`**。先看第一章有没有新增的两段，再看第二章的图和图题。如果做了第 4 步，再看目录里是否有第五章。预览图不会随着自己的提交更新。
 
 - **要匿名送审**，打开 `review/main.pdf`，再人工检查正文、图片、文件属性和文件名中的身份信息。
 - **要给导师批注**，同一页面下载 `word-Linux`，解压打开 `draft.docx`。完整封面和签字页等仍以 PDF 为准。
@@ -87,7 +87,7 @@
 | 现象 | 先查什么 |
 | --- | --- |
 | PDF 仍是示例正文 | 是否在自己的仓库编辑，是否推送，下载的运行记录是否对应最新提交 |
-| 新章节没有出现 | `results.tex` 和 `main.tex` 是否都已提交，`\input` 前有没有 `%` |
+| 新章节没有出现 | `validation.tex` 和 `main.tex` 是否都已提交，`\input` 前有没有 `%` |
 | 云端提示找不到图片 | 在自己仓库里打开图片，逐字对照大小写和扩展名。Windows 也用 `/`。新 PDF 图片默认被忽略，见[插图说明](figures.md) |
 | 只改说明，没看到新运行 | 只改 Markdown 或 `docs/` 不会触发编译。到 **Actions → Build thesis → Run workflow** 手动运行 |
 

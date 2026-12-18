@@ -9,7 +9,7 @@
 | 研究问题 | 平均绝对误差相同，逐时段预测表现是否也相同？ |
 | 数据来源和范围 | 六个虚构的五分钟时段，前三个提供历史，后三个参与比较 |
 | 方法和对照 | 上一时段的观测值与三个时段的移动平均，使用相同评价区间 |
-| 证据 | [数据文件](../examples/traffic.csv)、[计算代码](../examples/traffic.py)、第二章的图表与附录复算 |
+| 证据 | [数据文件](../examples/traffic.csv)、[计算代码](../examples/traffic.py)、第二章的图、第三章的表与附录复算 |
 | 结论边界 | 两种方法平均误差均为 12 辆。三个评价时段不足以推断真实道路上的效果 |
 
 真实研究应另记数据授权、样本剔除依据、参数、版本、异常值和复现步骤。可把[研究记录](../examples/journal.md)保存在本地，每次实验补一行。
@@ -17,7 +17,7 @@
 ## 按这个顺序动笔
 
 1. **先列依据。** 确定学位类型、学院模板、最新提交要求和允许使用的工具。给每条研究问题列出需要的证据及来源。
-2. **写方法和结果。** 在 [method.tex](../chapters/method.tex) 说明对象、变量、量纲、对照、参数、评价指标和局限。先写清每张图表回答什么，再给结果和解释。参见[作图与制表](figures.md)。
+2. **写方法和结果。** 在 [method.tex](../chapters/method.tex) 说明对象、变量、量纲、对照、参数、评价指标，在 [results.tex](../chapters/results.tex) 展示逐时段结果，在 [discussion.tex](../chapters/discussion.tex) 改变权重，讨论结论是否稳定。先写清每张图表回答什么，再给结果和解释。参见[作图与制表](figures.md)。
 3. **补绪论和文献。** [intro.tex](../chapters/intro.tex) 交代问题、已有证据、仍未解释之处、本文方案和章节安排。按研究问题组织综述，说明已有工作的适用范围，避免按作者逐条罗列。
 4. **写结论。** [conclusion.tex](../chapters/conclusion.tex) 单独成章，不加章号。逐条回答研究问题，区分观察结果、可能解释与尚待验证的推断。
 5. **最后写摘要、题目和关键词。** [abstract.tex](../chapters/abstract.tex) 的中英文应覆盖同一问题、方法、结果和结论。逐一核对数字、单位、限定词和术语。示例为缩写版。
@@ -25,13 +25,13 @@
 
 ### 加一章、交叉引用和引文
 
-新建 `chapters/results.tex`，在主文件的方法章与结论之间加 `\input{chapters/results}`。文件可从下面几行开始。
+要在四章之后增加一章，可以按[新建第五章的图解](start.md)添加 `chapters/validation.tex`，然后在主文件的第四章与结论之间加 `\input{chapters/validation}`。章、节和小节会按出现顺序自动编号。用标签代替手写编号，下次移动章节时引用也会更新。
 
 ```tex
-\chapter{实验结果}\label{chap:results}
-\section{评价指标}
-\subsection{误差的计算}
-本节采用前文定义的指标，见式~\eqref{eq:mae}。
+\chapter{结果复核}\label{chap:validation}
+\section{核对数据}
+\subsection{平均误差}
+按式~\eqref{eq:mae} 复算表~\ref{tab:errors} 中的两列绝对误差。
 已有研究讨论了不同误差指标的适用条件\cite{hyndman2006}。
 ```
 
