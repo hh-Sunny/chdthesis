@@ -14,100 +14,28 @@
 
 ## 操作速查
 
-点击预览图或标题，查看对应的操作动图。
+动图在表格内循环播放，点击可放大。
 
 <table>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/create.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/create.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/create.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/create.png">
-        <img src="docs/previews/create.png" width="100%" alt="仓库名和 Private 选项">
-      </picture><br>创建副本</a></td>
-    <td align="center" width="285"><a href="docs/howto/intro.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/intro.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/intro.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/intro.png">
-        <img src="docs/previews/intro.png" width="100%" alt="第一章研究背景中的新段落">
-      </picture><br>写第一段</a></td>
-    <td align="center" width="285"><a href="docs/howto/download.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/download.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/download.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/download.png">
-        <img src="docs/previews/download.png" width="100%" alt="构建结果中的 pdf-Linux 下载项">
-      </picture><br>下载 PDF</a></td>
+    <td align="center" width="285"><a href="docs/howto/create.gif"><img src="docs/howto/create.gif" width="100%" alt="新建仓库并选中 Private"><br>创建副本</a></td>
+    <td align="center" width="285"><a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" width="100%" alt="在第一章写入段落并核对 PDF"><br>写第一段</a></td>
+    <td align="center" width="285"><a href="docs/howto/download.gif"><img src="docs/howto/download.gif" width="100%" alt="在 Actions 中下载并解压 pdf-Linux"><br>下载 PDF</a></td>
   </tr>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/setup.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/setup.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/setup.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/setup.png">
-        <img src="docs/previews/setup.png" width="100%" alt="中文封面上的校名和论文题目">
-      </picture><br>修改封面</a></td>
-    <td align="center" width="285"><a href="docs/howto/degree.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/degree.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/degree.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/degree.png">
-        <img src="docs/previews/degree.png" width="100%" alt="专硕选项与对应的封面标题">
-      </picture><br>切换专硕</a></td>
-    <td align="center" width="285"><a href="docs/howto/add.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/add.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/add.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/add.png">
-        <img src="docs/previews/add.png" width="100%" alt="第五章及两级小节的目录">
-      </picture><br>新增章节</a></td>
+    <td align="center" width="285"><a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" width="100%" alt="修改中文题目并核对封面"><br>修改封面</a></td>
+    <td align="center" width="285"><a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" width="100%" alt="切换学位选项并核对专硕封面"><br>切换专硕</a></td>
+    <td align="center" width="285"><a href="docs/howto/add.gif"><img src="docs/howto/add.gif" width="100%" alt="创建第五章并更新目录"><br>新增章节</a></td>
   </tr>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/image.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/image.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/image.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/image.png">
-        <img src="docs/previews/image.png" width="100%" alt="六个时段的模拟车辆数折线图">
-      </picture><br>插入图片</a></td>
-    <td align="center" width="285"><a href="docs/howto/table.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/table.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/table.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/table.png">
-        <img src="docs/previews/table.png" width="100%" alt="不同权重下的预测误差三线表">
-      </picture><br>写三线表</a></td>
-    <td align="center" width="285"><a href="docs/howto/equation.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/equation.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/equation.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/equation.png">
-        <img src="docs/previews/equation.png" width="100%" alt="移动平均公式和编号（2.1）">
-      </picture><br>引用公式</a></td>
+    <td align="center" width="285"><a href="docs/howto/image.gif"><img src="docs/howto/image.gif" width="100%" alt="在第二章换图并更新图题"><br>插入图片</a></td>
+    <td align="center" width="285"><a href="docs/howto/table.gif"><img src="docs/howto/table.gif" width="100%" alt="填写三线表并核对列对齐"><br>写三线表</a></td>
+    <td align="center" width="285"><a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" width="100%" alt="用同一标签关联公式和正文"><br>引用公式</a></td>
   </tr>
   <tr>
-    <td align="center" width="285"><a href="docs/howto/cite.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/cite.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/cite.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/cite.png">
-        <img src="docs/previews/cite.png" width="100%" alt="正文上标与对应的文献条目">
-      </picture><br>引用文献</a></td>
-    <td align="center" width="285"><a href="docs/howto/review.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/review.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/review.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/review.png">
-        <img src="docs/previews/review.png" width="100%" alt="正式稿保留作者姓名，匿名稿留空">
-      </picture><br>匿名检查</a></td>
-    <td align="center" width="285"><a href="docs/howto/word.gif">
-      <picture>
-        <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="docs/previews/compact/dark/word.png">
-        <source media="(max-width: 540px)" srcset="docs/previews/compact/word.png">
-        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/word.png">
-        <img src="docs/previews/word.png" width="100%" alt="draft.docx 和选中文本的批注示意">
-      </picture><br>导出 Word</a></td>
+    <td align="center" width="285"><a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" width="100%" alt="从文献库复制引用键并核对编号"><br>引用文献</a></td>
+    <td align="center" width="285"><a href="docs/howto/review.gif"><img src="docs/howto/review.gif" width="100%" alt="对照正式稿和匿名稿复查身份信息"><br>匿名检查</a></td>
+    <td align="center" width="285"><a href="docs/howto/word.gif"><img src="docs/howto/word.gif" width="100%" alt="下载并打开 Word 批注稿"><br>导出 Word</a></td>
   </tr>
 </table>
 
