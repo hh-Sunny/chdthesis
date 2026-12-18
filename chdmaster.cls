@@ -204,7 +204,7 @@
   \pdfbookmark[0]{答辩委员会名单}{committee}
   \ifx\CommitteeFile\@empty
     \chdfronttitle{答辩委员会名单}
-    \begingroup\input{chapters/committee}\par\endgroup\clearpage
+    \begingroup\input{data/committee}\par\endgroup\clearpage
   \else
     \includepdf[pages=1]{\CommitteeFile}
   \fi}

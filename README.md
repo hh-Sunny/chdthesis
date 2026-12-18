@@ -1,72 +1,77 @@
 # 长安大学硕士学位论文 LaTeX 模板
 
-默认学硕，可切换专硕。Windows、Linux 和 macOS 都可以写。只用 Git 同步时，GitHub Actions 会自动生成正式 PDF、匿名 PDF 和 Word 批注稿。
+默认学硕，可切换专硕。Windows、Linux 和 macOS 都可以写。推送到自己的私有仓库，GitHub Actions 自动生成正式 PDF、匿名 PDF 和 Word 批注稿。
 
-**[用模板创建私有仓库](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[分步图解和可复制代码](docs/start.md)　·　[封面预览](docs/cover.png)　·　[目录预览](docs/contents.png)　·　[第二章](docs/method.png)　·　[第三章](docs/results.png)
+**[用模板创建私有仓库](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[五步图解](docs/start.md)　·　[看样稿目录](docs/contents.png)　·　[看正文](docs/results.png)
 
-## 正文分几章，分别写在哪？
+**从 [data/ch01/text.tex](data/ch01/text.tex) 开始写。** 每章一个文件夹，章名由 `\chapter{章名}` 决定。调换章节时移动 [main.tex](main.tex) 里的 `\input` 行，章节号和目录会自动更新。请在自己的 **Private** 副本中编辑，不能上云的材料请在本地使用。
 
-这篇短样稿有 **四章正文和单列的结论**。打开 [chapters/](chapters) 就能逐章写作。[main.tex](main.tex) 中的 `\input` 决定阅读顺序。四章是演示用的安排，按需要增减即可。
+## 操作速查
 
-**第一次试写**　用 [Use this template](https://github.com/hh-Sunny/chdthesis/generate) 创建自己的 **Private** 仓库。打开 [intro.tex](chapters/intro.tex)，在 `\section{研究背景}` 下写一句话，保存并推送，再到 [Actions 下载 PDF](docs/build.md)。材料不允许上云时，请下载 ZIP 在本机使用。
+点标题打开对应文件或说明，点动图放大查看。也可以[连续看完 32 秒入门演示](docs/quickstart.gif)。
 
-[看样稿目录](docs/contents.png)　·　[跟着五步图解练习](docs/start.md)　·　[看 32 秒完整演示](docs/quickstart.gif)　·　[Windows 和 Linux 使用说明](docs/build.md)
+<table>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="main.tex"><strong>01　切换学位</strong></a><br><a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" alt="切换学位操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="chdsetup.tex"><strong>02　填写封面</strong></a><br><a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" alt="填写封面操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="data/abstract.tex"><strong>03　写摘要</strong></a><br><a href="docs/howto/abstract.gif"><img src="docs/howto/abstract.gif" alt="写摘要操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="data/ch01/text.tex"><strong>04　写正文</strong></a><br><a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" alt="写正文操作演示" width="220"></a></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="data/ch03/text.tex"><strong>05　划分层级</strong></a><br><a href="docs/howto/results.gif"><img src="docs/howto/results.gif" alt="划分层级操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/start.md"><strong>06　新增章节</strong></a><br><a href="docs/howto/add.gif"><img src="docs/howto/add.gif" alt="新增章节操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/figures.md"><strong>07　插入图片</strong></a><br><a href="docs/howto/image.gif"><img src="docs/howto/image.gif" alt="插入图片操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="data/ch04/text.tex"><strong>08　绘制三线表</strong></a><br><a href="docs/howto/table.gif"><img src="docs/howto/table.gif" alt="绘制三线表操作演示" width="220"></a></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="data/ch02/text.tex"><strong>09　公式编号</strong></a><br><a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" alt="公式编号操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/writing.md"><strong>10　跨章引用</strong></a><br><a href="docs/howto/discussion.gif"><img src="docs/howto/discussion.gif" alt="跨章引用操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="bib/chd.bib"><strong>11　引用文献</strong></a><br><a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" alt="引用文献操作演示" width="220"></a></td>
+    <td width="25%" align="center" valign="top"><a href="docs/build.md"><strong>12　下载成稿</strong></a><br><a href="docs/howto/download.gif"><img src="docs/howto/download.gif" alt="下载成稿操作演示" width="220"></a></td>
+  </tr>
+</table>
 
-### 一章一个文件
+## 正文和图片放哪里？
 
-点击文件名查看源码，点击动图可以放大。示例中的文字、数据、图表和结论都需要换成自己的内容。
-
-| 论文部分与文件 | 在这里写什么 | 操作动图 |
-| --- | --- | --- |
-| **第一章　绪论**<br>[intro.tex](chapters/intro.tex) | 交代背景和研究问题。在小节标题下直接写中文，空一行开始下一段。 | <a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" alt="在绪论标题下编辑中文并用空行分段" width="360"></a> |
-| **第二章　数据与预测方法**<br>[method.tex](chapters/method.tex) | 写数据来源、单位、方法和评价指标。每个步骤可以用 `\section` 另起一节。 | <a href="docs/howto/method.gif"><img src="docs/howto/method.gif" alt="用 section 新增 2.2 滚动预测" width="360"></a> |
-| **第三章　预测结果与误差分析**<br>[results.tex](chapters/results.tex) | 先列出结果，再分小节解释。这里演示怎样写出 3.2.1 和 3.2.2。 | <a href="docs/howto/results.gif"><img src="docs/howto/results.gif" alt="用 subsection 生成 3.2.1 和 3.2.2" width="360"></a> |
-| **第四章　评价权重的影响**<br>[discussion.tex](chapters/discussion.tex) | 引用第三章的表 3.1，讨论改变一个条件后，前面的结论是否仍然成立。 | <a href="docs/howto/discussion.gif"><img src="docs/howto/discussion.gif" alt="在第四章用 ref 引用第三章的表 3.1" width="360"></a> |
-| **结论**<br>[conclusion.tex](chapters/conclusion.tex) | 回答研究问题，交代局限。保留 `\extraheading{结论}`，单列且不编章号。 | <a href="docs/howto/conclusion.gif"><img src="docs/howto/conclusion.gif" alt="在结论中分别写结论和研究局限" width="360"></a> |
-| **可选练习　加第五章**<br>[main.tex](main.tex) · [完整代码](docs/start.md) | 新建 `chapters/validation.tex`。在第四章与结论之间加入 `\input{chapters/validation}`。 | <a href="docs/howto/add.gif"><img src="docs/howto/add.gif" alt="创建 validation.tex，加入 main.tex 并检查第五章" width="360"></a> |
-
-**章和节怎么区分？** 以 [第三章源码](chapters/results.tex) 为例，LaTeX 自动按层级生成[目录](docs/contents.png)。不用在标题里手写数字。
-
-```tex
-\chapter{预测结果与误差分析}      % 第三章，另起一页
-\section{逐时段预测结果}          % 3.1
-\section{流量转折时的差异}        % 3.2
-\subsection{第五时段的回落}       % 3.2.1
-这里写对第五时段的分析。
-
-\subsection{第六时段的回升}       % 3.2.2
-这里写对第六时段的分析。
+```text
+main.tex                        选择学位类型，安排章节顺序
+chdsetup.tex                    填写中英文题目、专业、作者和日期
+data/
+├── abstract.tex                中英文摘要与关键词
+├── ch01/text.tex               第一个文件夹，章名自定
+├── ch02/
+│   ├── text.tex                本章正文、插图命令和公式
+│   └── figures/result.png      本章配图示例
+├── ch03/
+│   ├── text.tex                本章正文
+│   └── tables/rows.tex         本章三线表示例
+├── ch04/text.tex               继续按需增减章节
+└── conclusion.tex              不编号的结论
+bib/chd.bib                     参考文献
 ```
 
-只想加一节时，在当前章里加 `\section{标题}` 就够了。想调整整章顺序时，移动 [main.tex](main.tex) 里的对应 `\input` 行。上面的代码展示标题层级，实际编辑时保留原有的 `\label` 标签，让其他章节能继续引用。
+例如，第二章想写“文献综述”，直接修改 [ch02/text.tex](data/ch02/text.tex) 里的标题和正文。把章、节和小节写成下面这样，编号就会按它在主文件中的位置生成。
 
-### 封面、摘要和尾页
+```tex
+\chapter{文献综述}\label{chap:02}
+\section{研究现状}
+\subsection{已有方法}
+这里写对已有研究的分析。
 
-| 论文部分与文件 | 操作要点 | 操作动图 |
-| --- | --- | --- |
-| **学硕与专硕**<br>[main.tex](main.tex) | 默认 `academic`。专硕改成 `professional`，再到 [chdsetup.tex](chdsetup.tex) 核对专业字段。 | <a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" alt="在 main.tex 将学硕切换为专硕" width="360"></a> |
-| **题目、作者、导师和日期**<br>[chdsetup.tex](chdsetup.tex) | 修改第二对花括号里的文字。中英文题目分别填写。学号不用加校码 `10710-`。 | <a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" alt="填写封面中英文题目和作者、导师" width="360"></a> |
-| **摘要和关键词**<br>[abstract.tex](chapters/abstract.tex) | 先写问题和方法，再写主要结果。中英文两段都要改，逐项核对数字和单位。 | <a href="docs/howto/abstract.gif"><img src="docs/howto/abstract.gif" alt="撰写中英文摘要并核对数据和关键词" width="360"></a> |
-| **附录**<br>[appendix.tex](chapters/appendix.tex) | 放补充材料或复算步骤。这里的 `\chapter` 会自动排成附录 A。 | <a href="docs/howto/appendix.gif"><img src="docs/howto/appendix.gif" alt="在附录中写复算步骤，查看附录 A" width="360"></a> |
-| **研究成果**<br>[publications.tex](chapters/publications.tex) | 正式稿和匿名稿分开写，只填真实成果。按学院要求核对可保留的信息。 | <a href="docs/howto/publications.gif"><img src="docs/howto/publications.gif" alt="分别填写正式与匿名版本的研究成果" width="360"></a> |
-| **致谢**<br>[acknowledgements.tex](chapters/acknowledgements.tex) | 在标题下写实际得到的帮助。模板在匿名稿中跳过这一页。 | <a href="docs/howto/thanks.gif"><img src="docs/howto/thanks.gif" alt="撰写致谢并确认匿名稿跳过该页" width="360"></a> |
+这里开始下一段。
+```
 
-### 插图、表格、公式和引用
-
-| 要做什么 | 操作要点 | 操作动图 |
-| --- | --- | --- |
-| **插入图片**<br>[figures/](figures) · [第二章](chapters/method.tex) | 图片放进 `figures/`，在章节里用 `\includegraphics`。图题在下方，图片与章节一起提交。 | <a href="docs/howto/image.gif"><img src="docs/howto/image.gif" alt="上传图片至 figures 并用 includegraphics 插图" width="360"></a> |
-| **三线表**<br>[第四章](chapters/discussion.tex) · [完整代码](docs/figures.md) | 表题放在表格上方，用 `&` 分列，用 `\\` 换行。第三章还有[从 CSV 生成的表格](examples/rows.tex)。 | <a href="docs/howto/table.gif"><img src="docs/howto/table.gif" alt="在第四章三线表中用分列符录入一行数据" width="360"></a> |
-| **编号公式**<br>[第二章](chapters/method.tex) | 把公式放在 `equation` 环境里，用 `\label` 命名，在文中用 `\eqref` 引用。 | <a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" alt="在 equation 公式上加标签并用 eqref 引用" width="360"></a> |
-| **参考文献**<br>[bib/chd.bib](bib/chd.bib) · [绪论](chapters/intro.tex) | 核对 BibTeX 条目，再把文献键写进正文，如 `\cite{hyndman2021}`。文末列表自动生成。 | <a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" alt="复制 BibTeX 文献键并在绪论引用" width="360"></a> |
-| **下载 PDF 和 Word**<br>[构建说明](docs/build.md) | 在自己仓库中选中本次成功运行，从 **Artifacts** 下载并解压。 | <a href="docs/howto/download.gif"><img src="docs/howto/download.gif" alt="在 Actions 中下载并解压 PDF 和 Word" width="360"></a> |
+- **另加一章**　新建 `data/ch05/text.tex`，在 [main.tex](main.tex) 的结论之前加 `\input{data/ch05/text}`。[查看完整操作](docs/start.md)
+- **拆分长章节**　可以另建 `data/ch02/s01.tex`，从该章的 `text.tex` 引入 `\input{data/ch02/s01}`。小节文件用 `\section` 开头。
+- **更换样稿内容**　四章仅作排版示例。调整标题时记得核对原有的图表、标签、正文引用和附录。[写作与尾页指南](docs/writing.md)
+- **查看 PDF**　打开正式稿 `thesis/main.pdf`。若旧稿在某些阅读器里只剩数字，请用最新的云端构建，或装好依赖运行 `python thesis.py daily`，为中文补上字符映射。[本地编译说明](docs/build.md)
 
 ### 第一次换图
 
-仓库里已有 [figures/result.png](figures/result.png)。打开 [chapters/method.tex](chapters/method.tex)，只把 `\input{examples/flow}` 那一行换成下面的代码。
+仓库里已有 [data/ch02/figures/result.png](data/ch02/figures/result.png)。打开 [data/ch02/text.tex](data/ch02/text.tex)，只把 `\input{data/ch02/figures/flow}` 那一行换成下面的代码。
 
 ```tex
-\includegraphics[width=.8\linewidth]{figures/result.png}
+\includegraphics[width=.8\linewidth]{data/ch02/figures/result.png}
 ```
 
 换自己的图时，更新路径、图题和正文描述。图片和章节要一起提交。路径从 `main.tex` 所在目录写起，Windows 也用 `/`，大小写要和文件名一致。
@@ -109,7 +114,7 @@
 
 ### 编译环境
 
-如只使用 GitHub 自动构建，可以跳过本节。以下是本地方式。
+自动构建会为默认中文字体补上字符映射。在本地，推荐按[跨平台指南](docs/build.md)安装依赖，运行 `python thesis.py daily`。下面的纯 TeX 方式不执行映射补全。
 
 建议使用更新后的 TeX Live 2026 或 MacTeX。用 XeLaTeX 排版，BibTeX 处理文献，latexmk 自动执行所需轮次。没有 latexmk 时按以下顺序运行。
 
@@ -131,9 +136,9 @@ xelatex main.tex
 
 ## 匿名评审与签字页
 
-**匿名稿** 跳过中英文姓名、学号、导师、声明页、委员会名单及致谢，并将 PDF 作者字段留空。[成果页](chapters/publications.tex) 单独提供匿名分支，只保留已发表论文题目、刊名、卷、期。请人工复查正文、自引、图片、附件、书签、文件属性和文件名，模板无法识别手动写入的身份信息。匿名评审稿的页序仍需按学院要求确认。
+**匿名稿** 跳过中英文姓名、学号、导师、声明页、委员会名单及致谢，并将 PDF 作者字段留空。[成果页](data/publications.tex) 单独提供匿名分支，只保留已发表论文题目、刊名、卷、期。请人工复查正文、自引、图片、附件、书签、文件属性和文件名，模板无法识别手动写入的身份信息。匿名评审稿的页序仍需按学院要求确认。
 
-**正式稿** 默认在声明与摘要之间插入不编号的[委员会名单示例](chapters/committee.tex)。此页仅示意排版，职务、人数和表格请依学院附件核准。无需此页时用 `\committeefalse`。用已签字的声明或正式名单替换时，在项目根目录新建 `private/`，放入单页 A4 PDF，在 `private/info.tex` 中写入所需设置。
+**正式稿** 默认在声明与摘要之间插入不编号的[委员会名单示例](data/committee.tex)。此页仅示意排版，职务、人数和表格请依学院附件核准。无需此页时用 `\committeefalse`。用已签字的声明或正式名单替换时，在项目根目录新建 `private/`，放入单页 A4 PDF，在 `private/info.tex` 中写入所需设置。
 
 ```tex
 % 仅保留实际需要的设置。使用示例以外的文件名时同步修改路径。

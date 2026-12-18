@@ -3,7 +3,7 @@
 ## 路线一　只维护 Git
 
 1. 打开 [Use this template](https://github.com/hh-Sunny/chdthesis/generate)，选择自己的账号，建立 **Private** 仓库。确认仓库名称旁显示 Private。请勿把实际论文提交到公开模板或公开分支。
-2. 在自己的仓库编辑 `main.tex`、`chdsetup.tex`、`chapters/` 和 `bib/chd.bib`。可以用 GitHub 网页编辑，也可以在 Windows 用 GitHub Desktop，或在 Linux 用 Git 命令行。文件保存为 UTF-8。只在允许将材料存放在 GitHub 的情况下使用云端路线。
+2. 在自己的仓库编辑 `main.tex`、`chdsetup.tex`、`data/` 和 `bib/chd.bib`。可以用 GitHub 网页编辑，也可以在 Windows 用 GitHub Desktop，或在 Linux 用 Git 命令行。文件保存为 UTF-8。只在允许将材料存放在 GitHub 的情况下使用云端路线。
 3. 将改动推送至 `main` 或 `master`。打开自己仓库的 **Actions → Build thesis**，选择对应提交，在页面下方 **Artifacts** 下载 `pdf-Linux` 和 `word-Linux`。首次创建、只改说明或需要重试时，也可以在此页面点 **Run workflow**。如未看到入口，检查仓库是否启用 Actions，以及组织是否允许相关操作。
 4. PDF 压缩包里 `thesis/main.pdf` 是按主文件配置生成的论文，`review/main.pdf` 是该学位的匿名稿。Word 压缩包里是 `draft.docx`。先打开封面和目录核对版本。构建产物请求保留 7 天，请自行保存关键版本，私有仓库的 Actions 用量和保留期受账号设置影响。[GitHub 下载说明](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
 
@@ -13,8 +13,14 @@
 
 - 日常保留 `\documentclass[academic]{chdmaster}` 或 `\documentclass[professional]{chdmaster}`。云端会额外生成匿名稿。如果在主文件手动加了 `review`，两个目录都会是匿名稿。
 - 云端仅能读取提交到仓库的内容。在获准使用的私有仓库中，把可同步的配置写入 `chdsetup.tex`。个人签名、未授权材料和 AI 交互记录请留在本地。`private/` 默认忽略，云端无法使用其中的覆盖项。
-- 如需随仓库同步已获准使用的说明，可将脱敏版本另存为 `chapters/disclosure.tex`，并按学院要求在 `main.tex` 引用。不要在远程构建中引用仅存在于本地的文件。公开仓库中的 `docs/` 图和动图是固定样例，改论文后请打开自己生成的 PDF。
+- 如需随仓库同步已获准使用的说明，可将脱敏版本另存为 `data/disclosure.tex`，并按学院要求在 `main.tex` 引用。不要在远程构建中引用仅存在于本地的文件。公开仓库中的 `docs/` 图和动图是固定样例，改论文后请打开自己生成的 PDF。
 - 跨电脑时先在另一台机器拉取最新提交。文件路径用正斜杠，大小写必须一致。只在同步完成后换设备编辑同一个章节。私有模板副本独立维护，不会自动合并上游改动。
+
+## PDF 只显示数字，中文消失怎么办？
+
+先看[目录样图](contents.png)。部分阅读器没有随附 Adobe-GB1 字符映射表。即使 PDF 已经嵌入了中文字体，也可能漏掉整段中文。试用新版本的 Actions 下载包，或在本机装好下面的工具后运行 `python thesis.py daily`，打开 `build/thesis/main.pdf` 或 `build/review/main.pdf`。
+
+[构建工具](../tools/portable_pdf.py)只为缺少 ToUnicode 的 Fandol 中文字体补写映射，保留正文、书签和目录链接。已有映射的字体保持原样。直接运行 `xelatex` 或 `latexmk` 不经过这一步。遇到旧版 PDF 无法重新编译时，可以先用系统自带的 PDF 阅读器试读。
 
 ## 路线二　本地编译
 

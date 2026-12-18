@@ -8,6 +8,8 @@ import shutil
 import subprocess
 import sys
 
+from tools.portable_pdf import embed_mapping, missing_fonts
+
 ROOT = Path(__file__).resolve().parent
 PROFILES = {
     "thesis": "",
@@ -69,7 +71,12 @@ def build(profile):
         if not os.environ.get("GITHUB_ACTIONS"):
             print("\n".join(lines[-28:]))
         raise SystemExit(f"编译失败，请本地检查 {log} 和 {folder / 'main.log'}。")
-    print(folder / "main.pdf")
+    path = folder / "main.pdf"
+    if importlib.util.find_spec("pymupdf"):
+        embed_mapping(path)
+    else:
+        print("未安装 PyMuPDF，跳过中文映射补全。请参阅 docs/build.md。")
+    print(path)
 
 
 def compact(text):
@@ -113,6 +120,8 @@ def check(profile, strict=False):
     if blg.exists() and re.search(r"Warning--|error message", blg.read_text(encoding="utf-8", errors="replace")):
         issues.append("参考文献警告，请核对 main.blg")
     with pymupdf.open(folder / "main.pdf") as pdf:
+        if any(missing_fonts(pdf)):
+            issues.append("缺少中文 ToUnicode 映射，部分阅读器可能不显示中文")
         text = compact("\n".join(p.get_text() for p in pdf))
         contents = compact(str(pdf.get_toc()) + str(pdf.metadata) + pdf.get_xml_metadata())
         if not text or "??" in text:

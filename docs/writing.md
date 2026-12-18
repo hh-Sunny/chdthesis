@@ -14,21 +14,33 @@
 
 真实研究应另记数据授权、样本剔除依据、参数、版本、异常值和复现步骤。可把[研究记录](../examples/journal.md)保存在本地，每次实验补一行。
 
+## 先定章名，再分配文件
+
+下表只是一种写法。章名写在每章 `text.tex` 的 `\chapter{...}` 中，文件夹可以保留原名。例如第二章既能写文献综述，也能写实验设计。章很多时，可以在章内另建 `data/ch02/s01.tex`，再从该章的 `text.tex` 用 `\input{data/ch02/s01}` 引入。小节文件从 `\section` 开始。
+
+| 内容 | 打开文件 | 演示 |
+| --- | --- | --- |
+| 方法与指标示例 | [data/ch02/text.tex](../data/ch02/text.tex) | [分节](howto/method.gif) |
+| 结论与局限 | [data/conclusion.tex](../data/conclusion.tex) | [写结论](howto/conclusion.gif) |
+| 附录与复算 | [data/appendix.tex](../data/appendix.tex) | [加附录](howto/appendix.gif) |
+| 学术成果 | [data/publications.tex](../data/publications.tex) | [区分正式稿与匿名稿](howto/publications.gif) |
+| 致谢 | [data/acknowledgements.tex](../data/acknowledgements.tex) | [填写致谢](howto/thanks.gif) |
+
 ## 按这个顺序动笔
 
 1. **先列依据。** 确定学位类型、学院模板、最新提交要求和允许使用的工具。给每条研究问题列出需要的证据及来源。
-2. **写方法和结果。** 在 [method.tex](../chapters/method.tex) 说明对象、变量、量纲、对照、参数、评价指标，在 [results.tex](../chapters/results.tex) 展示逐时段结果，在 [discussion.tex](../chapters/discussion.tex) 改变权重，讨论结论是否稳定。先写清每张图表回答什么，再给结果和解释。参见[作图与制表](figures.md)。
-3. **补绪论和文献。** [intro.tex](../chapters/intro.tex) 交代问题、已有证据、仍未解释之处、本文方案和章节安排。按研究问题组织综述，说明已有工作的适用范围，避免按作者逐条罗列。
-4. **写结论。** [conclusion.tex](../chapters/conclusion.tex) 单独成章，不加章号。逐条回答研究问题，区分观察结果、可能解释与尚待验证的推断。
-5. **最后写摘要、题目和关键词。** [abstract.tex](../chapters/abstract.tex) 的中英文应覆盖同一问题、方法、结果和结论。逐一核对数字、单位、限定词和术语。示例为缩写版。
+2. **写方法和结果。** 在 [ch02/text.tex](../data/ch02/text.tex) 说明对象、变量、量纲、对照、参数、评价指标，在 [ch03/text.tex](../data/ch03/text.tex) 展示逐时段结果，在 [ch04/text.tex](../data/ch04/text.tex) 改变权重，讨论结论是否稳定。先写清每张图表回答什么，再给结果和解释。参见[作图与制表](figures.md)。
+3. **补绪论和文献。** [ch01/text.tex](../data/ch01/text.tex) 交代问题、已有证据、仍未解释之处、本文方案和章节安排。按研究问题组织综述，说明已有工作的适用范围，避免按作者逐条罗列。
+4. **写结论。** [conclusion.tex](../data/conclusion.tex) 单独成章，不加章号。逐条回答研究问题，区分观察结果、可能解释与尚待验证的推断。
+5. **最后写摘要、题目和关键词。** [abstract.tex](../data/abstract.tex) 的中英文应覆盖同一问题、方法、结果和结论。逐一核对数字、单位、限定词和术语。示例为缩写版。
 6. **整理尾页。** 附录适合放补充推导和复算细节。成果页只填与学位论文有关的真实成果，按学院要求处理尚未发表或没有成果的情况。致谢写清实际帮助。
 
 ### 加一章、交叉引用和引文
 
-要在四章之后增加一章，可以按[新建第五章的图解](start.md)添加 `chapters/validation.tex`，然后在主文件的第四章与结论之间加 `\input{chapters/validation}`。章、节和小节会按出现顺序自动编号。用标签代替手写编号，下次移动章节时引用也会更新。
+要在四章之后增加一章，可以按[新建第五章的图解](start.md)添加 `data/ch05/text.tex`，然后在主文件的第四章与结论之间加 `\input{data/ch05/text}`。章、节和小节会按出现顺序自动编号。用标签代替手写编号，下次移动章节时引用也会更新。
 
 ```tex
-\chapter{结果复核}\label{chap:validation}
+\chapter{结果复核}\label{chap:05}
 \section{核对数据}
 \subsection{平均误差}
 按式~\eqref{eq:mae} 复算表~\ref{tab:errors} 中的两列绝对误差。
