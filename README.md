@@ -4,31 +4,62 @@
 
 **[用模板创建私有仓库](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[分步图解和可复制代码](docs/start.md)　·　[封面预览](docs/cover.png)　·　[目录预览](docs/contents.png)　·　[第二章](docs/method.png)　·　[第三章](docs/results.png)
 
-## 正文在哪写，图片放哪里？
+## 正文分几章，分别写在哪？
 
-**正文写在 [chapters/](chapters)，图片放在 [figures/](figures)。** 第一次可以打开 [intro.tex](chapters/intro.tex)，在 `\section{研究背景}` 下面直接写中文。段落之间空一行。
+这篇短样稿有 **四章正文和单列的结论**。打开 [chapters/](chapters) 就能逐章写作。[main.tex](main.tex) 中的 `\input` 决定阅读顺序。四章是演示用的安排，按需要增减即可。
 
-![五步演示，在 intro.tex 写正文、把 PNG 放进 figures、在 method.tex 插图、新增一章并下载 PDF](docs/quickstart.gif)
+**第一次试写**　用 [Use this template](https://github.com/hh-Sunny/chdthesis/generate) 创建自己的 **Private** 仓库。打开 [intro.tex](chapters/intro.tex)，在 `\section{研究背景}` 下写一句话，保存并推送，再到 [Actions 下载 PDF](docs/build.md)。材料不允许上云时，请下载 ZIP 在本机使用。
 
-[逐步看图并复制代码](docs/start.md) · [直接看插图与三线表](docs/figures.md) · [看 Windows 和 Linux 使用说明](docs/build.md)
+[看样稿目录](docs/contents.png)　·　[跟着五步图解练习](docs/start.md)　·　[看 32 秒完整演示](docs/quickstart.gif)　·　[Windows 和 Linux 使用说明](docs/build.md)
 
-> 先点 **Use this template → Create a new repository**，选择 **Private**，确认进入了自己的仓库再写真实论文。材料不允许上云时，请下载 ZIP 在本机使用。
+### 一章一个文件
 
-### 按要写的内容找文件
+点击文件名查看源码，点击动图可以放大。示例中的文字、数据、图表和结论都需要换成自己的内容。
 
-| 我想改什么 | 打开哪个文件 | 从哪里开始 |
+| 论文部分与文件 | 在这里写什么 | 操作动图 |
 | --- | --- | --- |
-| 论文题目、作者、专业、导师、日期 | [chdsetup.tex](chdsetup.tex) | 改对应字段的内容，学号不用加 `10710-` 前缀 |
-| 中英文摘要、关键词 | [chapters/abstract.tex](chapters/abstract.tex) | 中英文各有一段，定稿前核对数字和术语 |
-| 第一章　绪论 | [chapters/intro.tex](chapters/intro.tex) | 在小节标题下写正文，新增小节用 `\section{标题}` |
-| 第二章　数据与预测方法 | [chapters/method.tex](chapters/method.tex) | 介绍数据，插入折线图和预测公式 |
-| 第三章　预测结果与误差分析 | [chapters/results.tex](chapters/results.tex) | 给出三线表，按节比较不同结果 |
-| 第四章　评价权重的影响 | [chapters/discussion.tex](chapters/discussion.tex) | 引用前章的结果，改变权重并讨论影响 |
-| 插入自己的图片 | [figures/](figures) 和对应章节 | 把 PNG 放进文件夹，在章节里用 `\includegraphics` 引用它 |
-| 结论与局限 | [chapters/conclusion.tex](chapters/conclusion.tex) | 保留不编号的“结论”标题 |
-| 参考文献 | [bib/chd.bib](bib/chd.bib) | 添加 BibTeX 条目，正文用 `\cite{文献键}` 引用 |
-| 新增章节、调整顺序、切换学位 | [main.tex](main.tex) | 新章写在 `chapters/`，用 `\input` 把它加入正文 |
-| 附录、研究成果、致谢 | [附录](chapters/appendix.tex) · [成果](chapters/publications.tex) · [致谢](chapters/acknowledgements.tex) | 按需填写，匿名稿另查成果页 |
+| **第一章　绪论**<br>[intro.tex](chapters/intro.tex) | 交代背景和研究问题。在小节标题下直接写中文，空一行开始下一段。 | <a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" alt="在绪论标题下编辑中文并用空行分段" width="360"></a> |
+| **第二章　数据与预测方法**<br>[method.tex](chapters/method.tex) | 写数据来源、单位、方法和评价指标。每个步骤可以用 `\section` 另起一节。 | <a href="docs/howto/method.gif"><img src="docs/howto/method.gif" alt="用 section 新增 2.2 滚动预测" width="360"></a> |
+| **第三章　预测结果与误差分析**<br>[results.tex](chapters/results.tex) | 先列出结果，再分小节解释。这里演示怎样写出 3.2.1 和 3.2.2。 | <a href="docs/howto/results.gif"><img src="docs/howto/results.gif" alt="用 subsection 生成 3.2.1 和 3.2.2" width="360"></a> |
+| **第四章　评价权重的影响**<br>[discussion.tex](chapters/discussion.tex) | 引用第三章的表 3.1，讨论改变一个条件后，前面的结论是否仍然成立。 | <a href="docs/howto/discussion.gif"><img src="docs/howto/discussion.gif" alt="在第四章用 ref 引用第三章的表 3.1" width="360"></a> |
+| **结论**<br>[conclusion.tex](chapters/conclusion.tex) | 回答研究问题，交代局限。保留 `\extraheading{结论}`，单列且不编章号。 | <a href="docs/howto/conclusion.gif"><img src="docs/howto/conclusion.gif" alt="在结论中分别写结论和研究局限" width="360"></a> |
+| **可选练习　加第五章**<br>[main.tex](main.tex) · [完整代码](docs/start.md) | 新建 `chapters/validation.tex`。在第四章与结论之间加入 `\input{chapters/validation}`。 | <a href="docs/howto/add.gif"><img src="docs/howto/add.gif" alt="创建 validation.tex，加入 main.tex 并检查第五章" width="360"></a> |
+
+**章和节怎么区分？** 以 [第三章源码](chapters/results.tex) 为例，LaTeX 自动按层级生成[目录](docs/contents.png)。不用在标题里手写数字。
+
+```tex
+\chapter{预测结果与误差分析}      % 第三章，另起一页
+\section{逐时段预测结果}          % 3.1
+\section{流量转折时的差异}        % 3.2
+\subsection{第五时段的回落}       % 3.2.1
+这里写对第五时段的分析。
+
+\subsection{第六时段的回升}       % 3.2.2
+这里写对第六时段的分析。
+```
+
+只想加一节时，在当前章里加 `\section{标题}` 就够了。想调整整章顺序时，移动 [main.tex](main.tex) 里的对应 `\input` 行。上面的代码展示标题层级，实际编辑时保留原有的 `\label` 标签，让其他章节能继续引用。
+
+### 封面、摘要和尾页
+
+| 论文部分与文件 | 操作要点 | 操作动图 |
+| --- | --- | --- |
+| **学硕与专硕**<br>[main.tex](main.tex) | 默认 `academic`。专硕改成 `professional`，再到 [chdsetup.tex](chdsetup.tex) 核对专业字段。 | <a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" alt="在 main.tex 将学硕切换为专硕" width="360"></a> |
+| **题目、作者、导师和日期**<br>[chdsetup.tex](chdsetup.tex) | 修改第二对花括号里的文字。中英文题目分别填写。学号不用加校码 `10710-`。 | <a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" alt="填写封面中英文题目和作者、导师" width="360"></a> |
+| **摘要和关键词**<br>[abstract.tex](chapters/abstract.tex) | 先写问题和方法，再写主要结果。中英文两段都要改，逐项核对数字和单位。 | <a href="docs/howto/abstract.gif"><img src="docs/howto/abstract.gif" alt="撰写中英文摘要并核对数据和关键词" width="360"></a> |
+| **附录**<br>[appendix.tex](chapters/appendix.tex) | 放补充材料或复算步骤。这里的 `\chapter` 会自动排成附录 A。 | <a href="docs/howto/appendix.gif"><img src="docs/howto/appendix.gif" alt="在附录中写复算步骤，查看附录 A" width="360"></a> |
+| **研究成果**<br>[publications.tex](chapters/publications.tex) | 正式稿和匿名稿分开写，只填真实成果。按学院要求核对可保留的信息。 | <a href="docs/howto/publications.gif"><img src="docs/howto/publications.gif" alt="分别填写正式与匿名版本的研究成果" width="360"></a> |
+| **致谢**<br>[acknowledgements.tex](chapters/acknowledgements.tex) | 在标题下写实际得到的帮助。模板在匿名稿中跳过这一页。 | <a href="docs/howto/thanks.gif"><img src="docs/howto/thanks.gif" alt="撰写致谢并确认匿名稿跳过该页" width="360"></a> |
+
+### 插图、表格、公式和引用
+
+| 要做什么 | 操作要点 | 操作动图 |
+| --- | --- | --- |
+| **插入图片**<br>[figures/](figures) · [第二章](chapters/method.tex) | 图片放进 `figures/`，在章节里用 `\includegraphics`。图题在下方，图片与章节一起提交。 | <a href="docs/howto/image.gif"><img src="docs/howto/image.gif" alt="上传图片至 figures 并用 includegraphics 插图" width="360"></a> |
+| **三线表**<br>[第四章](chapters/discussion.tex) · [完整代码](docs/figures.md) | 表题放在表格上方，用 `&` 分列，用 `\\` 换行。第三章还有[从 CSV 生成的表格](examples/rows.tex)。 | <a href="docs/howto/table.gif"><img src="docs/howto/table.gif" alt="在第四章三线表中用分列符录入一行数据" width="360"></a> |
+| **编号公式**<br>[第二章](chapters/method.tex) | 把公式放在 `equation` 环境里，用 `\label` 命名，在文中用 `\eqref` 引用。 | <a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" alt="在 equation 公式上加标签并用 eqref 引用" width="360"></a> |
+| **参考文献**<br>[bib/chd.bib](bib/chd.bib) · [绪论](chapters/intro.tex) | 核对 BibTeX 条目，再把文献键写进正文，如 `\cite{hyndman2021}`。文末列表自动生成。 | <a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" alt="复制 BibTeX 文献键并在绪论引用" width="360"></a> |
+| **下载 PDF 和 Word**<br>[构建说明](docs/build.md) | 在自己仓库中选中本次成功运行，从 **Artifacts** 下载并解压。 | <a href="docs/howto/download.gif"><img src="docs/howto/download.gif" alt="在 Actions 中下载并解压 PDF 和 Word" width="360"></a> |
 
 ### 第一次换图
 
@@ -54,7 +85,7 @@
 
 ![演示学位类型切换、用 CSV 生成图表、核对匿名稿、导出 Word 批注稿](docs/overview.gif)
 
-> **非官方模板。** 《城市道路短时交通流量预测方法研究》是本版为演示排版自拟的题目。专业、人物字段、日期、六组模拟车辆计数及其分析都要替换。请按本人学院、专业和毕业批次的要求核对格式。
+> **非官方模板。** 这篇四章短样稿使用 AI 辅助编写，用于测试排版、章节引用和导出。 《城市道路短时交通流量预测方法研究》是本版为演示排版自拟的题目。专业、人物字段、日期、六组模拟车辆计数及其分析都要替换。请按本人学院、专业和毕业批次的要求核对格式。
 
 | 现在要做什么 | 直接查看 |
 | --- | --- |
