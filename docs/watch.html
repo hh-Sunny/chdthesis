@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从第一句话到第一份 PDF · 长安大学硕士论文模板</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #102b3d; background: #f0f5f5; font: 16px/1.6 system-ui, sans-serif }
+main { width: min(94%, 1430px); margin: 32px auto }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap }
+h1 { margin: 4px 0 20px; font-size: clamp(1.4rem, 2.6vw, 2.25rem); line-height: 1.35 }
+b, a { color: #006b60 }
+a { text-underline-offset: 4px }
+section { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 290px }
+article, nav { background: white; border-radius: 15px; border: 1px solid #cfdee0; overflow: hidden }
+video { display: block; width: 100%; aspect-ratio: 16/9; background: #102b3d }
+#caption { font-weight: 600; color: #006b60 }
+details { margin-top: 14px; background: white; border: 1px solid #cfdee0; border-radius: 12px }
+summary { cursor: pointer; color: #006b60; font-weight: 600; padding: 12px 20px }
+pre { margin: 0; padding: 12px 20px 18px; white-space: pre-wrap; overflow-wrap: anywhere;
+      font: 15px/1.7 ui-monospace, monospace; user-select: all }
+article div { padding: 18px 24px 22px; overflow-wrap: anywhere }
+h2, p { margin: 0 }
+h2 { font-size: 1.18rem }
+p { margin-top: 6px }
+nav { display: flex; flex-direction: column; padding: 12px; min-height: 0 }
+nav h2 { padding: 6px 12px 12px }
+#chapters { overflow-y: auto; flex: 1 0 0; scrollbar-width: thin; scrollbar-color: #c1d6d5 transparent }
+button { display: flex; align-items: center; width: 100%; padding: 5px 12px; gap: 15px;
+  background: transparent; color: inherit; font: inherit; border: 0; border-radius: 8px; cursor: pointer }
+button:hover { background: #f0f5f5 }
+button[aria-current] { color: #006b60; background: #dcf7ec; font-weight: 700 }
+button:focus-visible { outline: 2px solid #006b60; outline-offset: -3px }
+time { font: 15px ui-monospace, monospace; color: #496476 }
+footer { color: #496476; margin-top: 16px; font-size: .94rem }
+@media (max-width: 900px) {
+ main { margin-top: 14px }
+ section { grid-template-columns: minmax(0, 1fr); gap: 12px }
+ button { padding: 10px 12px }
+ article div { padding: 12px 16px }
+ #chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); flex: auto }
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>长安大学硕士论文模板　/　新手第一课</b><span>03:13　·　中文旁白与字幕</span></header>
+<h1>从第一句话到第一份 PDF</h1>
+<section>
+  <article>
+    <video controls playsinline preload="metadata" src="tutorial.mp4" aria-label="硕士论文模板入门教程"></video>
+    <div>
+      <h2 id="title">点击播放，或选择一个章节</h2>
+      <p id="caption"></p>
+      <p id="hint">第一次使用，先跟到 01:10，在第一章找到自己刚写的句子。</p>
+    </div>
+  </article>
+  <nav aria-label="视频章节">
+    <h2>跳到这一步</h2>
+    <div id="chapters">
+      <button data-start="0.0" data-hint="从一句话开始，看看同一份源码能生成哪些稿件。"><time>00:00</time> 第一份 PDF</button>
+      <button data-start="9.4" data-hint="选 Use this template 和 Private。材料不能上云时，用 Code 下载 ZIP。"><time>00:09</time> 创建私有副本</button>
+      <button data-start="23.7" data-hint="在 data/ch01/text.tex 的研究背景标题下写一句话，段落之间空一行。"><time>00:24</time> 写下第一句话</button>
+      <button data-start="43.8" data-hint="点 Commit changes，确认把练习提交到自己私有仓库的主分支。"><time>00:44</time> 提交修改</button>
+      <button data-start="48.7" data-hint="在 Actions 中点 Build thesis。下载 pdf-Linux，解压后打开 thesis/main.pdf。"><time>00:49</time> 下载并核对 PDF</button>
+      <button data-start="70.45" data-hint="在 chdsetup.tex 中分别替换 TitleCN 和 TitleEN 的内容。"><time>01:10</time> 改封面题目</button>
+      <button data-start="81.2" data-hint="默认学硕。需要专硕时把 main.tex 中的 academic 改为 professional。"><time>01:21</time> 切换专硕</button>
+      <button data-start="91.6" data-hint="先建 data/ch05/text.tex，再在 main.tex 的结论前引入新章。"><time>01:32</time> 新增第五章</button>
+      <button data-start="114.7" data-hint="保留图片环境，在第二章改用 data/ch02/figures/result.png。"><time>01:55</time> 换一张图</button>
+      <button data-start="131.95" data-hint="第四章有完整表格。用 &amp; 分列，行尾写两个反斜杠。"><time>02:12</time> 填写三线表</button>
+      <button data-start="139.55" data-hint="用同一个标签连接公式和正文。引用的序号会随公式变化。"><time>02:20</time> 引用公式</button>
+      <button data-start="146.25" data-hint="从 bib/chd.bib 复制引用键到正文。核对文末条目与原文。"><time>02:26</time> 引用文献</button>
+      <button data-start="153.3" data-hint="检查 review/main.pdf 的封面、正文、自引、图片和文件属性。"><time>02:33</time> 检查匿名稿</button>
+      <button data-start="165.15" data-hint="下载 word-Linux 后打开 draft.docx。批注采纳后改回对应的源文件。"><time>02:45</time> 导出 Word</button>
+      <button data-start="175.65" data-hint="在 README.md 复制启动提示词，让能访问本地项目的助手先检查环境，再编译示例。"><time>02:56</time> 用 AI 检查环境</button>
+    </div>
+  </nav>
+</section>
+<details id="ai">
+  <summary>让 AI 帮我启动　·　展开后点击提示词，复制到能访问本地示例的助手里</summary>
+  <pre tabindex="0">我是第一次用 LaTeX。请带我在本机跑通这份长安大学硕士论文样稿。
+先读 README.md、AGENTS.md、docs/build.md 和 main.tex。识别系统和可用的 Python 环境。
+不要读取 private/ 中的文件。若该目录存在或发现真实论文材料，请停止编译，提示我改用新的示例副本。
+只操作示例，允许生成编译产物。不要安装软件、改源文件、删除、上传、提交或推送。
+不要运行 init 或 example，不代写论文，不编造数据和引用。
+
+1. 在项目根目录用合适的 Python 运行 python thesis.py doctor，检查 PDF 和 Word 依赖。
+2. 条件具备就运行 python thesis.py daily，保留当前学位设置。Word 依赖齐全再运行 python thesis.py word。
+3. 检查正式稿和匿名稿的封面差异、目录中文及第一章。列出实际生成的文件路径和核验结果。
+4. 用新手能懂的话告诉我，题目、第一章、第二章图片各在哪改，修改后怎样重新编译并确认生效。
+
+缺工具时只给适合当前系统的最少补装步骤。若不能访问文件或执行命令，请明确说明，
+改为带我走私有仓库的 Actions 流程。分开列出已完成、失败和未验证的内容。</pre>
+</details>
+<footer>请用示例练习。GitHub 界面为操作示意，PDF 和 Word 节选自演示副本。若无法播放，请确认已完整解压，或<a href="tutorial.mp4">直接打开视频</a>。步骤和代码见同目录的 tutorial.md。</footer>
+</main>
+<script>
+const captions = [
+  [0.0, "只改一句话，就能检查模板有没有跑起来。"],
+  [4.5, "你会拿到正式稿、匿名稿，还有给导师批注的 Word。"],
+  [9.4, "先在模板首页点 Use this template，再选创建新仓库。"],
+  [13.7, "仓库名称自己取。选 Private，再点 Create repository。"],
+  [18.55, "材料不能上云，就下载 ZIP，在电脑上离线编译。"],
+  [23.7, "在自己的仓库里，依次打开 data、ch01、text.tex。"],
+  [28.9, "点铅笔开始编辑。找到“研究背景”，保留标题这一行。"],
+  [34.0, "在标题下面输入“每五分钟记录一次车辆数。”"],
+  [39.75, "和下一段之间空一行。缩进交给模板。"],
+  [43.8, "点 Commit changes，把这次修改提交到主分支。"],
+  [48.7, "打开 Actions，点 Build thesis，选择刚才那次提交。"],
+  [54.3, "等绿色对勾出现，在 Artifacts 下下载 pdf-Linux。"],
+  [59.05, "Windows 和 Mac 也用这份。解压，打开 thesis 里的 main.pdf。"],
+  [64.85, "翻到第一章。看到刚才那句话，说明整条流程已经跑通。"],
+  [70.45, "封面信息在 chdsetup.tex。只改第二对花括号里的文字。"],
+  [75.9, "封面题目变了。英文题目、作者和导师也要分别填写。"],
+  [81.2, "默认是学硕。专硕同学在 main.tex 里换掉方括号中的选项。"],
+  [87.0, "重新编译，核对“专业硕士学位论文”和专业信息。"],
+  [91.6, "一个目录放一章。章名、节名和小节名都可以自己定。"],
+  [96.65, "要加第五章，先新建 data/ch05/text.tex，写上章名和正文。"],
+  [103.55, "再打开 main.tex，在第四章和结论之间插入高亮这一行。"],
+  [110.0, "看目录。“第五章”和下面两级编号都自动生成了。"],
+  [114.7, "第二章的图放在本章的 figures 文件夹。先用自带的示例图练习。"],
+  [120.3, "回到第二章，只替换绘图命令。路径从项目根目录写起。"],
+  [126.9, "把图题改成“六个时段的模拟车辆数”，再看图下方。"],
+  [131.95, "第四章有现成的三线表。用 & 分列，每行末尾写两个反斜杠。"],
+  [139.55, "公式用标签命名。正文引用同一个标签，编号就能跟着改。"],
+  [146.25, "复制文献条目的键，放进正文的引用命令，文末列表会自动生成。"],
+  [153.3, "送审前打开 review 里的 PDF，核对封面姓名和学号是否隐藏。"],
+  [159.6, "图片、正文和文件名中自己写入的身份信息，还要人工复查。"],
+  [165.15, "需要批注时，下载 word-Linux，打开 draft.docx。"],
+  [170.1, "收到批注后改回源文件。批注稿不包含完整的封面和签字页。"],
+  [175.65, "想在本地启动，就把首页提示词交给能打开项目的 AI 助手。"],
+  [181.2, "让它先检查环境，再编译样稿。最后核对输出路径和目录。"],
+  [188.1, "现在，试着让第一章出现你自己写的第一句话。"]
+];
+const video = document.querySelector('video');
+const list = document.getElementById('chapters');
+const buttons = Array.from(list.querySelectorAll('button'));
+function highlight(active) {
+  if (active.hasAttribute('aria-current')) return;
+  for (const item of buttons) item.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'step');
+  document.getElementById('title').textContent = active.innerText.replace(/\s+/, '　');
+  document.getElementById('hint').textContent = active.dataset.hint;
+  const offset = active.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  if (offset < 0 || offset + active.offsetHeight > list.clientHeight) {
+    list.scrollTop += offset - list.clientHeight / 2;
+  }
+}
+for (const item of buttons) {
+  item.addEventListener('click', () => {
+    video.currentTime = Number(item.dataset.start);
+    highlight(item);
+    video.play().catch(() => {
+      document.getElementById('hint').textContent = '请点击视频的播放按钮，或用系统播放器打开 tutorial.mp4。';
+    });
+    if (video.getBoundingClientRect().top < 0) video.scrollIntoView({block: 'start'});
+  });
+}
+video.addEventListener('timeupdate', () => {
+  const cue = captions.filter(([start]) => start <= video.currentTime + 0.001).pop();
+  if (cue) document.getElementById('caption').textContent = cue[1];
+  const current = buttons.filter(item => Number(item.dataset.start) <= video.currentTime + 0.001);
+  if (current.length) highlight(current[current.length - 1]);
+});
+</script>
+</body>
+</html>

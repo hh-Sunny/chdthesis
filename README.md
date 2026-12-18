@@ -1,35 +1,69 @@
 # 长安大学硕士学位论文 LaTeX 模板
 
-默认学硕，可切换专硕。Windows、Linux 和 macOS 都可以写。推送到自己的私有仓库，GitHub Actions 自动生成正式 PDF、匿名 PDF 和 Word 批注稿。
+写好一份正文，自动生成**正式 PDF、匿名 PDF 和 Word 批注稿**。默认学硕，可切换专硕。Windows、Linux 和 macOS 都能用。允许把材料存到 GitHub 时，在自己的私有仓库里用浏览器就能写，无需安装 LaTeX。
 
-**[用模板创建私有仓库](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[五步图解](docs/start.md)　·　[看样稿目录](docs/contents.png)　·　[看正文](docs/results.png)
+**[创建私有副本](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[让 AI 帮我启动](#让-ai-帮我启动)　·　[操作速查](#操作速查)　·　[看样稿目录](docs/contents.png)　·　[看正文](docs/results.png)
 
-**从 [data/ch01/text.tex](data/ch01/text.tex) 开始写。** 每章一个文件夹，章名由 `\chapter{章名}` 决定。调换章节时移动 [main.tex](main.tex) 里的 `\input` 行，章节号和目录会自动更新。请在自己的 **Private** 副本中编辑，不能上云的材料请在本地使用。
+[![下载 3 分 13 秒中文视频，从创建私有副本到下载论文](docs/tutorial.png)](https://raw.githubusercontent.com/hh-Sunny/chdthesis/main/docs/tutorial.mp4)
+
+**[下载中文视频](https://raw.githubusercontent.com/hh-Sunny/chdthesis/main/docs/tutorial.mp4)**（1080p，约 4.7 MB）　·　[按时间找步骤和代码](docs/tutorial.md)　·　[五步图解](docs/start.md)
+
+下载项目 ZIP 后，解压并用浏览器打开 `docs/watch.html`，可以点章节跳看。视频中的 GitHub 按钮和编辑器为操作示意，PDF 和 Word 页面来自演示副本的实际输出。
+
+## 第一次写，先改一句话
+
+1. **创建副本**　点上面的“创建私有副本”，给仓库取名，选 **Private**。材料不能上云时，下载 ZIP，按[本地编译指南](docs/build.md)操作。
+2. **写第一段**　在自己的仓库打开 [data/ch01/text.tex](data/ch01/text.tex)，点铅笔。在 `\section{研究背景}` 下面写“每五分钟记录一次车辆数。”，和原文之间空一行。点 **Commit changes**，提交到主分支。
+3. **看结果**　打开 **Actions → Build thesis**，点刚才那次提交。等绿色对勾出现，在 **Artifacts** 下载 `pdf-Linux`。解压后打开 `thesis/main.pdf`，在第一章找到这句话就成功了。Windows 和 Mac 也下载同一份。
 
 ## 操作速查
 
-点标题打开对应文件或说明，点动图放大查看。也可以[连续看完 32 秒入门演示](docs/quickstart.gif)。
+先做第一行，再按需要选后面的步骤。**点标题打开文件或说明，点动图放大**。右上角的短线显示当前步骤。想暂停跟做，可以用[分章视频和文字版](docs/tutorial.md)。
 
 <table>
   <tr>
-    <td width="25%" align="center" valign="top"><a href="main.tex"><strong>01　切换学位</strong></a><br><a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" alt="切换学位操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="chdsetup.tex"><strong>02　填写封面</strong></a><br><a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" alt="填写封面操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="data/abstract.tex"><strong>03　写摘要</strong></a><br><a href="docs/howto/abstract.gif"><img src="docs/howto/abstract.gif" alt="写摘要操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="data/ch01/text.tex"><strong>04　写正文</strong></a><br><a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" alt="写正文操作演示" width="220"></a></td>
+    <td width="33%" align="center" valign="top"><a href="docs/build.md"><strong>01　建私有副本</strong></a><br><a href="docs/howto/create.gif"><img src="docs/howto/create.gif" alt="建私有副本，选 Private 后创建仓库" width="320"></a><br>选 Private 后创建仓库</td>
+    <td width="33%" align="center" valign="top"><a href="data/ch01/text.tex"><strong>02　写第一句话</strong></a><br><a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" alt="写第一句话，进 ch01，改正文并提交" width="320"></a><br>进 ch01，改正文并提交</td>
+    <td width="33%" align="center" valign="top"><a href="docs/tutorial.md"><strong>03　下载 PDF</strong></a><br><a href="docs/howto/download.gif"><img src="docs/howto/download.gif" alt="下载 PDF，从 Actions 下载正式稿" width="320"></a><br>从 Actions 下载正式稿</td>
   </tr>
   <tr>
-    <td width="25%" align="center" valign="top"><a href="data/ch03/text.tex"><strong>05　划分层级</strong></a><br><a href="docs/howto/results.gif"><img src="docs/howto/results.gif" alt="划分层级操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="docs/start.md"><strong>06　新增章节</strong></a><br><a href="docs/howto/add.gif"><img src="docs/howto/add.gif" alt="新增章节操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="docs/figures.md"><strong>07　插入图片</strong></a><br><a href="docs/howto/image.gif"><img src="docs/howto/image.gif" alt="插入图片操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="data/ch04/text.tex"><strong>08　绘制三线表</strong></a><br><a href="docs/howto/table.gif"><img src="docs/howto/table.gif" alt="绘制三线表操作演示" width="220"></a></td>
+    <td width="33%" align="center" valign="top"><a href="chdsetup.tex"><strong>04　修改封面题目</strong></a><br><a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" alt="修改封面题目，填写中英文题目" width="320"></a><br>填写中英文题目</td>
+    <td width="33%" align="center" valign="top"><a href="main.tex"><strong>05　学硕切专硕</strong></a><br><a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" alt="学硕切专硕，只改学位选项，再核对封面" width="320"></a><br>只改学位选项，再核对封面</td>
+    <td width="33%" align="center" valign="top"><a href="docs/start.md"><strong>06　增添一章</strong></a><br><a href="docs/howto/add.gif"><img src="docs/howto/add.gif" alt="增添一章，建 ch05，在 main.tex 引入" width="320"></a><br>建 ch05，在 main.tex 引入</td>
   </tr>
   <tr>
-    <td width="25%" align="center" valign="top"><a href="data/ch02/text.tex"><strong>09　公式编号</strong></a><br><a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" alt="公式编号操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="docs/writing.md"><strong>10　跨章引用</strong></a><br><a href="docs/howto/discussion.gif"><img src="docs/howto/discussion.gif" alt="跨章引用操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="bib/chd.bib"><strong>11　引用文献</strong></a><br><a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" alt="引用文献操作演示" width="220"></a></td>
-    <td width="25%" align="center" valign="top"><a href="docs/build.md"><strong>12　下载成稿</strong></a><br><a href="docs/howto/download.gif"><img src="docs/howto/download.gif" alt="下载成稿操作演示" width="220"></a></td>
+    <td width="33%" align="center" valign="top"><a href="docs/figures.md"><strong>07　替换图片</strong></a><br><a href="docs/howto/image.gif"><img src="docs/howto/image.gif" alt="替换图片，把图放入本章的 figures" width="320"></a><br>把图放入本章的 figures</td>
+    <td width="33%" align="center" valign="top"><a href="data/ch04/text.tex"><strong>08　填写三线表</strong></a><br><a href="docs/howto/table.gif"><img src="docs/howto/table.gif" alt="填写三线表，按行填写，用 &amp; 分列" width="320"></a><br>按行填写，用 &amp; 分列</td>
+    <td width="33%" align="center" valign="top"><a href="data/ch02/text.tex"><strong>09　引用公式</strong></a><br><a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" alt="引用公式，标签和引用用同一个名字" width="320"></a><br>标签和引用用同一个名字</td>
+  </tr>
+  <tr>
+    <td width="33%" align="center" valign="top"><a href="bib/chd.bib"><strong>10　引用文献</strong></a><br><a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" alt="引用文献，从文献库复制引用键" width="320"></a><br>从文献库复制引用键</td>
+    <td width="33%" align="center" valign="top"><a href="docs/writing.md"><strong>11　核对匿名稿</strong></a><br><a href="docs/howto/review.gif"><img src="docs/howto/review.gif" alt="核对匿名稿，对照两份 PDF 检查隐名" width="320"></a><br>对照两份 PDF 检查隐名</td>
+    <td width="33%" align="center" valign="top"><a href="docs/build.md"><strong>12　导出 Word</strong></a><br><a href="docs/howto/word.gif"><img src="docs/howto/word.gif" alt="导出 Word，下载 draft.docx 给导师批注" width="320"></a><br>下载 draft.docx 给导师批注</td>
   </tr>
 </table>
+
+## 让 AI 帮我启动
+
+在能打开本地项目并运行命令的 AI 助手里，打开**刚解压的示例文件夹**（能看到 `main.tex` 的那一层），复制下面整段。若已有真实论文，请另取空白示例练习，先确认[学院允许的使用范围](docs/ai.md)。
+
+```text
+我是第一次用 LaTeX。请带我在本机跑通这份长安大学硕士论文样稿。
+先读 README.md、AGENTS.md、docs/build.md 和 main.tex。识别系统和可用的 Python 环境。
+不要读取 private/ 中的文件。若该目录存在或发现真实论文材料，请停止编译，提示我改用新的示例副本。
+只操作示例，允许生成编译产物。不要安装软件、改源文件、删除、上传、提交或推送。
+不要运行 init 或 example，不代写论文，不编造数据和引用。
+
+1. 在项目根目录用合适的 Python 运行 python thesis.py doctor，检查 PDF 和 Word 依赖。
+2. 条件具备就运行 python thesis.py daily，保留当前学位设置。Word 依赖齐全再运行 python thesis.py word。
+3. 检查正式稿和匿名稿的封面差异、目录中文及第一章。列出实际生成的文件路径和核验结果。
+4. 用新手能懂的话告诉我，题目、第一章、第二章图片各在哪改，修改后怎样重新编译并确认生效。
+
+缺工具时只给适合当前系统的最少补装步骤。若不能访问文件或执行命令，请明确说明，
+改为带我走私有仓库的 Actions 流程。分开列出已完成、失败和未验证的内容。
+```
+
+预期能打开 `build/thesis/main.pdf` 和 `build/review/main.pdf`，Word 批注稿在 `build/word/draft.docx`。只用网页或需要排查报错时，见[另外两段提示词](docs/ai.md#第一次使用模板)。
 
 ## 正文和图片放哪里？
 
@@ -87,8 +121,6 @@ bib/chd.bib                     参考文献
 | `word-Linux` | `draft.docx` | 可编辑的导师批注稿，不含学校封面、自动目录、签字页和尾页 |
 
 ## 更多功能与写作指南
-
-![演示学位类型切换、用 CSV 生成图表、核对匿名稿、导出 Word 批注稿](docs/overview.gif)
 
 > **非官方模板。** 这篇四章短样稿使用 AI 辅助编写，用于测试排版、章节引用和导出。 《城市道路短时交通流量预测方法研究》是本版为演示排版自拟的题目。专业、人物字段、日期、六组模拟车辆计数及其分析都要替换。请按本人学院、专业和毕业批次的要求核对格式。
 

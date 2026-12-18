@@ -1,6 +1,6 @@
 # 第一次写论文，跟着做五步
 
-[返回首页](../README.md) · [观看 32 秒演示](quickstart.gif) · [在本机编译](build.md)
+[返回首页](../README.md) · [分章视频与练习](tutorial.md) · [复制 AI 启动提示词](../README.md#让-ai-帮我启动) · [在本机编译](build.md)
 
 先在自己的副本里练习。允许把材料存到 GitHub 时，点 [Use this template](https://github.com/hh-Sunny/chdthesis/generate)，选 **Private**。如果要在本机离线写作，先[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip) 并解压。**看到 `main.tex` 的那一层就是项目根目录。**
 
