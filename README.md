@@ -1,51 +1,52 @@
 # 长安大学硕士学位论文 LaTeX 模板
 
-写好一份正文，自动生成**正式 PDF、匿名 PDF 和 Word 批注稿**。默认学硕，可切换专硕。Windows、Linux 和 macOS 都能用。允许把材料存到 GitHub 时，在自己的私有仓库里用浏览器就能写，无需安装 LaTeX。
+默认学硕，可切换专硕。一份正文生成正式 PDF、匿名 PDF 和 Word 批注稿。
 
-**[创建私有副本](https://github.com/hh-Sunny/chdthesis/generate)**　·　[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)　·　[让 AI 帮我启动](#让-ai-帮我启动)　·　[操作速查](#操作速查)　·　[看样稿目录](docs/contents.png)　·　[看正文](docs/results.png)
+[下载视频 3:13](https://raw.githubusercontent.com/hh-Sunny/chdthesis/main/docs/tutorial.mp4) · [分章讲解](docs/tutorial.md) · [AI 启动提示词](#让-ai-帮我启动)
 
-[![下载 3 分 13 秒中文视频，从创建私有副本到下载论文](docs/tutorial.png)](https://raw.githubusercontent.com/hh-Sunny/chdthesis/main/docs/tutorial.mp4)
+## 写出第一份 PDF
 
-**[下载中文视频](https://raw.githubusercontent.com/hh-Sunny/chdthesis/main/docs/tutorial.mp4)**（1080p，约 4.7 MB）　·　[按时间找步骤和代码](docs/tutorial.md)　·　[五步图解](docs/start.md)
+材料获准上云时，可直接用浏览器写作。离线请[下载 ZIP](https://github.com/hh-Sunny/chdthesis/archive/refs/heads/main.zip)，在[本机编译](docs/build.md)。
 
-下载项目 ZIP 后，解压并用浏览器打开 `docs/watch.html`，可以点章节跳看。视频中的 GitHub 按钮和编辑器为操作示意，PDF 和 Word 页面来自演示副本的实际输出。
-
-## 第一次写，先改一句话
-
-1. **创建副本**　点上面的“创建私有副本”，给仓库取名，选 **Private**。材料不能上云时，下载 ZIP，按[本地编译指南](docs/build.md)操作。
-2. **写第一段**　在自己的仓库打开 [data/ch01/text.tex](data/ch01/text.tex)，点铅笔。在 `\section{研究背景}` 下面写“每五分钟记录一次车辆数。”，和原文之间空一行。点 **Commit changes**，提交到主分支。
-3. **看结果**　打开 **Actions → Build thesis**，点刚才那次提交。等绿色对勾出现，在 **Artifacts** 下载 `pdf-Linux`。解压后打开 `thesis/main.pdf`，在第一章找到这句话就成功了。Windows 和 Mac 也下载同一份。
+1. **创建副本**　打开[模板创建页](https://github.com/hh-Sunny/chdthesis/generate)，选择自己的账号，给仓库取名，设为 **Private**。
+2. **写第一段**　在自己的仓库打开 `data/ch01/text.tex`，点铅笔。在 `\section{研究背景}` 下写“每五分钟记录一次车辆数。”，和原文之间空一行。点 **Commit changes** 提交到主分支。
+3. **下载 PDF**　在 **Actions → Build thesis** 选本次提交。成功后，在 **Artifacts** 下载 `pdf-Linux`。解压并打开 `thesis/main.pdf`，核对第一章的新句子。
 
 ## 操作速查
 
-先做第一行，再按需要选后面的步骤。**点标题打开文件或说明，点动图放大**。右上角的短线显示当前步骤。想暂停跟做，可以用[分章视频和文字版](docs/tutorial.md)。
+点击表中任一项，单独查看这一步的动图。
 
 <table>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="docs/build.md"><strong>01　建私有副本</strong></a><br><a href="docs/howto/create.gif"><img src="docs/howto/create.gif" alt="建私有副本，选 Private 后创建仓库" width="320"></a><br>选 Private 后创建仓库</td>
-    <td width="33%" align="center" valign="top"><a href="data/ch01/text.tex"><strong>02　写第一句话</strong></a><br><a href="docs/howto/intro.gif"><img src="docs/howto/intro.gif" alt="写第一句话，进 ch01，改正文并提交" width="320"></a><br>进 ch01，改正文并提交</td>
-    <td width="33%" align="center" valign="top"><a href="docs/tutorial.md"><strong>03　下载 PDF</strong></a><br><a href="docs/howto/download.gif"><img src="docs/howto/download.gif" alt="下载 PDF，从 Actions 下载正式稿" width="320"></a><br>从 Actions 下载正式稿</td>
+    <td align="center" width="285"><a href="docs/howto/create.gif">创建副本</a></td>
+    <td align="center" width="285"><a href="docs/howto/intro.gif">写第一段</a></td>
+    <td align="center" width="285"><a href="docs/howto/download.gif">下载 PDF</a></td>
   </tr>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="chdsetup.tex"><strong>04　修改封面题目</strong></a><br><a href="docs/howto/setup.gif"><img src="docs/howto/setup.gif" alt="修改封面题目，填写中英文题目" width="320"></a><br>填写中英文题目</td>
-    <td width="33%" align="center" valign="top"><a href="main.tex"><strong>05　学硕切专硕</strong></a><br><a href="docs/howto/degree.gif"><img src="docs/howto/degree.gif" alt="学硕切专硕，只改学位选项，再核对封面" width="320"></a><br>只改学位选项，再核对封面</td>
-    <td width="33%" align="center" valign="top"><a href="docs/start.md"><strong>06　增添一章</strong></a><br><a href="docs/howto/add.gif"><img src="docs/howto/add.gif" alt="增添一章，建 ch05，在 main.tex 引入" width="320"></a><br>建 ch05，在 main.tex 引入</td>
+    <td align="center" width="285"><a href="docs/howto/setup.gif">修改封面</a></td>
+    <td align="center" width="285"><a href="docs/howto/degree.gif">切换专硕</a></td>
+    <td align="center" width="285"><a href="docs/howto/add.gif">新增章节</a></td>
   </tr>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="docs/figures.md"><strong>07　替换图片</strong></a><br><a href="docs/howto/image.gif"><img src="docs/howto/image.gif" alt="替换图片，把图放入本章的 figures" width="320"></a><br>把图放入本章的 figures</td>
-    <td width="33%" align="center" valign="top"><a href="data/ch04/text.tex"><strong>08　填写三线表</strong></a><br><a href="docs/howto/table.gif"><img src="docs/howto/table.gif" alt="填写三线表，按行填写，用 &amp; 分列" width="320"></a><br>按行填写，用 &amp; 分列</td>
-    <td width="33%" align="center" valign="top"><a href="data/ch02/text.tex"><strong>09　引用公式</strong></a><br><a href="docs/howto/equation.gif"><img src="docs/howto/equation.gif" alt="引用公式，标签和引用用同一个名字" width="320"></a><br>标签和引用用同一个名字</td>
+    <td align="center" width="285"><a href="docs/howto/image.gif">插入图片</a></td>
+    <td align="center" width="285"><a href="docs/howto/table.gif">写三线表</a></td>
+    <td align="center" width="285"><a href="docs/howto/equation.gif">引用公式</a></td>
   </tr>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="bib/chd.bib"><strong>10　引用文献</strong></a><br><a href="docs/howto/cite.gif"><img src="docs/howto/cite.gif" alt="引用文献，从文献库复制引用键" width="320"></a><br>从文献库复制引用键</td>
-    <td width="33%" align="center" valign="top"><a href="docs/writing.md"><strong>11　核对匿名稿</strong></a><br><a href="docs/howto/review.gif"><img src="docs/howto/review.gif" alt="核对匿名稿，对照两份 PDF 检查隐名" width="320"></a><br>对照两份 PDF 检查隐名</td>
-    <td width="33%" align="center" valign="top"><a href="docs/build.md"><strong>12　导出 Word</strong></a><br><a href="docs/howto/word.gif"><img src="docs/howto/word.gif" alt="导出 Word，下载 draft.docx 给导师批注" width="320"></a><br>下载 draft.docx 给导师批注</td>
+    <td align="center" width="285"><a href="docs/howto/cite.gif">引用文献</a></td>
+    <td align="center" width="285"><a href="docs/howto/review.gif">匿名检查</a></td>
+    <td align="center" width="285"><a href="docs/howto/word.gif">导出 Word</a></td>
   </tr>
 </table>
 
+[五步图解](docs/start.md) · [样稿目录](docs/contents.png) · [正文示例](docs/results.png)
+
 ## 让 AI 帮我启动
 
-在能打开本地项目并运行命令的 AI 助手里，打开**刚解压的示例文件夹**（能看到 `main.tex` 的那一层），复制下面整段。若已有真实论文，请另取空白示例练习，先确认[学院允许的使用范围](docs/ai.md)。
+用能运行本地命令的 AI 助手打开示例文件夹，确认能看到 `main.tex`，再复制下面的提示词。只用全新示例练习，先确认[学院允许的使用范围](docs/ai.md)。
+
+<details>
+<summary>展开启动提示词</summary>
 
 ```text
 我是第一次用 LaTeX。请带我在本机跑通这份长安大学硕士论文样稿。
@@ -62,6 +63,8 @@
 缺工具时只给适合当前系统的最少补装步骤。若不能访问文件或执行命令，请明确说明，
 改为带我走私有仓库的 Actions 流程。分开列出已完成、失败和未验证的内容。
 ```
+
+</details>
 
 预期能打开 `build/thesis/main.pdf` 和 `build/review/main.pdf`，Word 批注稿在 `build/word/draft.docx`。只用网页或需要排查报错时，见[另外两段提示词](docs/ai.md#第一次使用模板)。
 
@@ -148,6 +151,9 @@ bib/chd.bib                     参考文献
 
 自动构建会为默认中文字体补上字符映射。在本地，推荐按[跨平台指南](docs/build.md)安装依赖，运行 `python thesis.py daily`。下面的纯 TeX 方式不执行映射补全。
 
+<details>
+<summary>查看 TeX 命令、宏包和字体设置</summary>
+
 建议使用更新后的 TeX Live 2026 或 MacTeX。用 XeLaTeX 排版，BibTeX 处理文献，latexmk 自动执行所需轮次。没有 latexmk 时按以下顺序运行。
 
 ```sh
@@ -162,6 +168,8 @@ xelatex main.tex
 - 参考文献采用顺序编码，上标引用写作 `\cite{hyndman2021}`。新版 gbt7714 使用 [GB/T 7714—2025](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C6CE52E55AC09B9C79A20AEA77CEDD14) 的 `gbt7714-2025-numeric` 样式。旧包回退到 `gbt7714-numerical`，具体版本取决于安装的宏包。若学院指定 2015 版，在新版宏包下把 `chdsetup.tex` 末尾的样式选择块换成 `\bibliographystyle{gbt7714-2015-numeric}`。
 - 装好[可选 Python 工具](docs/build.md)后，运行 `python thesis.py daily` 生成双稿，`python thesis.py preflight` 排查示例残留，`python thesis.py word` 生成 Word 批注稿。若还有 GNU Make，可在原始学硕配置下运行 `make all` 对照四版，PDF 分别位于 `build/{thesis,professional,review,professional-review}/main.pdf`。日常用 `make thesis` 按当前配置编译，或用 `make review` 为当前学位类型生成匿名稿。各目标分开存放辅助文件。
 
+</details>
+
 ### 页面排版
 
 日常写作通常无需改动 [chdmaster.cls](chdmaster.cls)。封面、声明、标题、图表、页眉页脚和书签等排版定义集中在这里。正文为 A4，上下页边距 25 mm、左 30 mm、右 20 mm。前置页不显示页码，摘要和目录使用小写罗马数字。正文从 1 开始，奇数页显示章序及章名，偶数页显示“长安大学硕士学位论文”。图、表、公式分章编号。
@@ -172,6 +180,9 @@ xelatex main.tex
 
 **正式稿** 默认在声明与摘要之间插入不编号的[委员会名单示例](data/committee.tex)。此页仅示意排版，职务、人数和表格请依学院附件核准。无需此页时用 `\committeefalse`。用已签字的声明或正式名单替换时，在项目根目录新建 `private/`，放入单页 A4 PDF，在 `private/info.tex` 中写入所需设置。
 
+<details>
+<summary>查看签字页和名单配置示例</summary>
+
 ```tex
 % 仅保留实际需要的设置。使用示例以外的文件名时同步修改路径。
 \renewcommand{\AuthorCN}{作者姓名}
@@ -180,6 +191,8 @@ xelatex main.tex
 \renewcommand{\StatementFile}{private/statement.pdf}
 \renewcommand{\CommitteeFile}{private/committee.pdf}
 ```
+
+</details>
 
 `private/`、生成的论文 PDF 和编译辅助文件已列入 Git 忽略规则。源文件中的正文和图片仍可被 Git 跟踪。需要暂缓公开或涉密标注时，按批准的文字填写 `\CoverNote`。打印时请按要求分段设置单双面，电子稿不自动插入空白背页。
 
